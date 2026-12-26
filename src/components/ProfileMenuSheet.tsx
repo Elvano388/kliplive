@@ -947,9 +947,9 @@ export function ProfileMenuSheet({
               Menu Utama
             </div>
             <div className="w-full px-4 py-3.5 flex items-center gap-3.5 text-left select-none">
-              <Coins className="w-5 h-5 text-amber-500 shrink-0" />
+              <Coins className="w-5 h-5 text-white shrink-0" />
               <span className="flex-1 text-[15px] font-medium text-white">Koin</span>
-              <span className="text-xs font-mono font-bold tabular-nums text-amber-400">
+              <span className="text-xs font-mono font-bold tabular-nums text-white">
                 {approvedTopUpCoins.toLocaleString('id-ID')}
               </span>
             </div>
@@ -959,7 +959,7 @@ export function ProfileMenuSheet({
               onClick={() => goTo('creator')}
               className="w-full px-4 py-3.5 flex items-center gap-3.5 text-left hover:bg-white/[0.08] active:bg-white/[0.12] transition-colors cursor-pointer"
             >
-              <BadgeDollarSign className="w-5 h-5 text-emerald-400 shrink-0" />
+              <BadgeDollarSign className="w-5 h-5 text-white shrink-0" />
               <span className="flex-1 text-[15px] font-medium text-white">Monetisasi</span>
               <ChevronRight className="w-4 h-4 text-zinc-500 shrink-0" />
             </button>
@@ -969,7 +969,7 @@ export function ProfileMenuSheet({
               onClick={() => goTo('content-earnings')}
               className="w-full px-4 py-3.5 flex items-center gap-3.5 text-left hover:bg-white/[0.08] active:bg-white/[0.12] transition-colors cursor-pointer"
             >
-              <Video className="w-5 h-5 text-zinc-100 shrink-0" />
+              <Video className="w-5 h-5 text-white shrink-0" />
               <span className="flex-1 text-[15px] font-medium text-white">
                 Pendapatan konten
               </span>
@@ -979,10 +979,10 @@ export function ProfileMenuSheet({
             <button
               type="button"
               onClick={() => goTo('topup')}
-              className="w-full px-4 py-3.5 flex items-center gap-3.5 text-left hover:bg-amber-500/15 active:bg-amber-500/25 transition-colors cursor-pointer"
+              className="w-full px-4 py-3.5 flex items-center gap-3.5 text-left hover:bg-white/[0.08] active:bg-white/[0.12] transition-colors cursor-pointer"
             >
-              <Wallet className="w-5 h-5 text-amber-400 shrink-0" />
-              <span className="flex-1 text-[15px] font-semibold text-amber-200">Top Up</span>
+              <Wallet className="w-5 h-5 text-white shrink-0" />
+              <span className="flex-1 text-[15px] font-medium text-white">Top Up</span>
               <ChevronRight className="w-4 h-4 text-zinc-500 shrink-0" />
             </button>
 
@@ -993,7 +993,7 @@ export function ProfileMenuSheet({
               onClick={() => goTo('settings')}
               className="w-full px-4 py-3.5 flex items-center gap-3.5 text-left hover:bg-white/[0.08] active:bg-white/[0.12] transition-colors cursor-pointer"
             >
-              <Settings className="w-5 h-5 text-zinc-100 shrink-0" />
+              <Settings className="w-5 h-5 text-white shrink-0" />
               <span className="flex-1 text-[15px] font-medium text-white">
                 Pengaturan dan privasi
               </span>
@@ -1007,8 +1007,8 @@ export function ProfileMenuSheet({
               onClick={() => goTo('help')}
               className="w-full px-4 py-3 flex items-center gap-3.5 text-left hover:bg-white/[0.08] active:bg-white/[0.12] transition-colors cursor-pointer"
             >
-              <HelpCircle className="w-5 h-5 text-zinc-400 shrink-0" />
-              <span className="flex-1 text-[14px] font-medium text-zinc-100">Pusat bantuan</span>
+              <HelpCircle className="w-5 h-5 text-white shrink-0" />
+              <span className="flex-1 text-[14px] font-medium text-white">Pusat bantuan</span>
               <ChevronRight className="w-4 h-4 text-zinc-500 shrink-0" />
             </button>
           </nav>
