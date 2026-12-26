@@ -351,7 +351,7 @@ export function AuthModal({
                       autoComplete="username"
                       value={identifier}
                       onChange={(e) => setIdentifier(e.target.value)}
-                      placeholder="contoh: selvita atau email@anda.com"
+                      placeholder=""
                       className="w-full h-11 px-3.5 rounded-xl bg-[#1A1D26] border border-white/[0.08] text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#FF3358]/70 transition-colors"
                     />
                   </div>

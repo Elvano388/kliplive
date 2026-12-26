@@ -660,7 +660,7 @@ export function ProfileMenuSheet({
       return;
     }
     if (selectedWithdrawMethod === 'Bank' && withdrawBankName.trim().length < 2) {
-      setError('Masukkan nama bank (contoh: BCA, BRI, BNI, Mandiri).');
+      setError('Masukkan nama bank.');
       return;
     }
     if (withdrawAccountName.trim().length < 2) {
@@ -1902,7 +1902,7 @@ export function ProfileMenuSheet({
                               maxLength={40}
                               value={withdrawBankName}
                               onChange={(e) => setWithdrawBankName(e.target.value)}
-                              placeholder="Contoh: BCA, BRI, BNI, Mandiri"
+                              placeholder=""
                               className="w-full px-3.5 py-2.5 rounded-xl border border-white/[0.14] bg-[#13151C] text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                             />
                           </div>
@@ -1953,13 +1953,7 @@ export function ProfileMenuSheet({
                             maxLength={selectedWithdrawMethod === 'PayPal' ? 100 : 25}
                             value={withdrawAccountNumber}
                             onChange={(e) => setWithdrawAccountNumber(e.target.value)}
-                            placeholder={
-                              selectedWithdrawMethod === 'PayPal'
-                                ? 'Contoh: nama@email.com'
-                                : selectedWithdrawMethod === 'DANA'
-                                ? 'Contoh: 081234567890'
-                                : 'Contoh: 1234567890'
-                            }
+                            placeholder=""
                             className="w-full px-3.5 py-2.5 rounded-xl border border-white/[0.14] bg-[#13151C] text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                           />
                         </div>
@@ -2164,7 +2158,7 @@ export function ProfileMenuSheet({
                     value={paymentNote}
                     onChange={(e) => setPaymentNote(e.target.value)}
                     maxLength={120}
-                    placeholder="Contoh: Transfer a.n. Budi via DANA"
+                    placeholder=""
                     className="w-full h-11 px-3.5 rounded-xl bg-[#1A1D26] border border-white/[0.08] text-sm text-white placeholder:text-zinc-500 focus:bg-[#1E222D] focus:outline-none focus:border-amber-500"
                   />
                 </div>

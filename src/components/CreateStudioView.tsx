@@ -1284,7 +1284,7 @@ export function CreateStudioView({
                         required
                         value={lockPriceInput}
                         onChange={(e) => setLockPriceInput(e.target.value)}
-                        placeholder="Contoh: 10 atau 20"
+                        placeholder=""
                         className="flex-1 min-w-0 bg-transparent text-sm font-mono font-bold text-white placeholder:text-white/45 focus:outline-none"
                       />
                       <span className="text-[11px] font-semibold text-zinc-300 shrink-0">koin</span>

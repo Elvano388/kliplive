@@ -805,11 +805,7 @@ export function EventSheet({
                     onChange={(e) =>
                       setWithdrawAccountNumber(e.target.value.replace(/[^0-9A-Za-z\s-]/g, ''))
                     }
-                    placeholder={
-                      withdrawMethod === 'Transfer Bank'
-                        ? 'Contoh: 1234567890'
-                        : 'Contoh: 081234567890'
-                    }
+                    placeholder=""
                     className="w-full h-10 px-3.5 rounded-xl bg-[#1A1D26] border border-white/[0.08] focus:bg-[#1E222D] focus:border-amber-500 focus:outline-none text-sm font-mono text-white placeholder:text-zinc-500"
                   />
                 </div>
