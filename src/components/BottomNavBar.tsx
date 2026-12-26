@@ -112,15 +112,15 @@ export function BottomNavBar({
   return (
     <nav
       aria-label="Navigasi utama"
-      className="shrink-0 z-30 h-14 pb-[env(safe-area-inset-bottom)] box-content bg-[#0E1016]/95 backdrop-blur-md border-t border-white/[0.08] select-none"
+      className="shrink-0 z-30 h-[50px] sm:h-14 bg-[#0E1016]/95 backdrop-blur-md border-t border-white/[0.08] select-none"
     >
-      <div className="max-w-[560px] mx-auto h-14 px-1.5 sm:px-4 grid grid-cols-5 items-center">
+      <div className="max-w-[560px] mx-auto h-full px-1.5 sm:px-4 grid grid-cols-5 items-center">
         {/* 1. Beranda */}
         <button
           type="button"
           onClick={onSelectHome}
           aria-current={activeTab === 'home' ? 'page' : undefined}
-          className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF3358] ${
+          className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-0.5 pt-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF3358] ${
             activeTab === 'home' ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'
           }`}
         >
@@ -131,7 +131,7 @@ export function BottomNavBar({
             Beranda
           </span>
           {activeTab === 'home' && (
-            <span className="absolute bottom-1 w-4 h-0.5 rounded-full bg-[#FF3358]" aria-hidden="true" />
+            <span className="absolute bottom-0.5 w-4 h-0.5 rounded-full bg-[#FF3358]" aria-hidden="true" />
           )}
         </button>
 
@@ -140,7 +140,7 @@ export function BottomNavBar({
           type="button"
           onClick={onSelectLive}
           aria-current={activeTab === 'live' ? 'page' : undefined}
-          className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF3358] ${
+          className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-0.5 pt-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF3358] ${
             activeTab === 'live' ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'
           }`}
         >
@@ -151,7 +151,7 @@ export function BottomNavBar({
             LIVE
           </span>
           {activeTab === 'live' && (
-            <span className="absolute bottom-1 w-4 h-0.5 rounded-full bg-[#FF3358]" aria-hidden="true" />
+            <span className="absolute bottom-0.5 w-4 h-0.5 rounded-full bg-[#FF3358]" aria-hidden="true" />
           )}
         </button>
 
@@ -163,10 +163,10 @@ export function BottomNavBar({
             aria-label="Upload video atau mulai live"
             className="min-h-[44px] min-w-[52px] flex items-center justify-center group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3358] rounded-2xl"
           >
-            <span className="w-[46px] h-[34px] rounded-xl bg-gradient-to-br from-[#FF3358] to-[#D91B42] text-white flex items-center justify-center shadow-[0_4px_16px_rgba(255,51,88,0.4)] group-hover:brightness-110 group-active:scale-95 transition-all">
+            <span className="w-[44px] h-[32px] rounded-xl bg-gradient-to-br from-[#FF3358] to-[#D91B42] text-white flex items-center justify-center shadow-[0_4px_16px_rgba(255,51,88,0.4)] group-hover:brightness-110 group-active:scale-95 transition-all">
               <svg
                 viewBox="0 0 24 24"
-                className="w-[19px] h-[19px]"
+                className="w-[18px] h-[18px]"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={2.6}
@@ -184,7 +184,7 @@ export function BottomNavBar({
           type="button"
           onClick={onOpenInbox}
           aria-current={activeTab === 'inbox' ? 'page' : undefined}
-          className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF3358] ${
+          className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-0.5 pt-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF3358] ${
             activeTab === 'inbox' ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'
           }`}
         >
@@ -195,7 +195,7 @@ export function BottomNavBar({
             Masuk
           </span>
           {activeTab === 'inbox' && (
-            <span className="absolute bottom-1 w-4 h-0.5 rounded-full bg-[#FF3358]" aria-hidden="true" />
+            <span className="absolute bottom-0.5 w-4 h-0.5 rounded-full bg-[#FF3358]" aria-hidden="true" />
           )}
         </button>
 
@@ -204,7 +204,7 @@ export function BottomNavBar({
           type="button"
           onClick={onOpenProfile}
           aria-current={activeTab === 'profile' ? 'page' : undefined}
-          className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF3358] ${
+          className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-0.5 pt-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF3358] ${
             activeTab === 'profile' ? 'text-white' : 'text-zinc-500 hover:text-zinc-200'
           }`}
         >
@@ -215,7 +215,7 @@ export function BottomNavBar({
             Profil
           </span>
           {activeTab === 'profile' && (
-            <span className="absolute bottom-1 w-4 h-0.5 rounded-full bg-[#FF3358]" aria-hidden="true" />
+            <span className="absolute bottom-0.5 w-4 h-0.5 rounded-full bg-[#FF3358]" aria-hidden="true" />
           )}
         </button>
       </div>
