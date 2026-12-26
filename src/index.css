@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --kl-bg: #0b0c10;
+  --kl-surface: #13151c;
+  --kl-elevated: #1a1d26;
+  --kl-border: rgba(255, 255, 255, 0.08);
+  --kl-accent: #ff3358;
+  --kl-accent-hover: #e6274a;
+  --kl-gold: #f5b700;
+  --kl-text: #f4f5f8;
+  --kl-muted: #98a0b0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    background-color: var(--kl-bg);
+    color: var(--kl-text);
+  }
+  body {
+    background-color: var(--kl-bg);
+    color: var(--kl-text);
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom sleek dark scrollbar for live chat & feeds */
+.live-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+.live-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.live-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.live-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+.live-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@keyframes float-heart {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(var(--drift-x, 8px), -28px, 0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--drift-x, 8px) * 1.8), -180px, 0) scale(0.92);
+  }
+}
+.animate-float-heart {
+  animation: float-heart 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ken-burns-live {
+  0% {
+    transform: scale(1.13) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.18) translate3d(-0.6%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(0, 0, 0);
+  }
+}
+.animate-live-motion {
+  animation: ken-burns-live 18s ease-in-out infinite;
+}
+
+@keyframes spin-disc {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-disc {
+  animation: spin-disc 6s linear infinite;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes slide-up-sheet {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes comment-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes gift-banner-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-110%, 0, 0) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(6px, 0, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes gift-combo-pop {
+  0% {
+    transform: scale(1.55);
+  }
+  60% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-slide-in-right {
+  animation: slide-in-right 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-slide-up-sheet {
+  animation: slide-up-sheet 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out forwards;
+}
+.animate-comment-slide-in {
+  animation: comment-slide-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-gift-banner-in {
+  animation: gift-banner-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-gift-combo-pop {
+  animation: gift-combo-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tiktok-comment-mask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 24%, black 46%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 24%, black 46%, black 100%);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-live-motion,
+  .animate-float-heart,
+  .animate-spin-disc,
+  .animate-slide-in-right,
+  .animate-slide-up-sheet,
+  .animate-fade-in,
+  .animate-comment-slide-in,
+  .animate-gift-banner-in,
+  .animate-gift-combo-pop {
+    animation: none !important;
+  }
+}

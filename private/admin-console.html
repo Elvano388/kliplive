@@ -1,0 +1,4181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Panel Admin — KlipLive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-muted: #f1f4f8;
+      --border: #e4e9f0;
+      --border-strong: #d1d9e4;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --dim: #7b8a9e;
+
+      --accent: #0f172a;
+      --accent-hover: #1e293b;
+      --brand: #e11d48;
+      --brand-hover: #be123c;
+      --brand-soft: #fff1f2;
+      --brand-border: #fecdd3;
+      --brand-text: #be123c;
+
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #047857;
+
+      --amber: #d97706;
+      --amber-hover: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #b45309;
+
+      --sky: #0284c7;
+      --sky-hover: #0369a1;
+      --sky-soft: #f0f9ff;
+      --sky-border: #bae6fd;
+      --sky-text: #0369a1;
+
+      --indigo: #4f46e5;
+      --indigo-hover: #4338ca;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --indigo-text: #4338ca;
+
+      --radius-sm: 8px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --sidebar-w: 248px;
+      --topbar-h: 60px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.52; cursor: not-allowed; }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Login View */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 0%, #ffffff 0%, var(--bg) 68%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .login-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .login-sub {
+      margin: 0 0 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .input, .textarea, .select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .input::placeholder, .textarea::placeholder {
+      color: #94a3b8;
+    }
+    .input:hover, .textarea:hover, .select:hover {
+      border-color: #b7c3d3;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+    .textarea {
+      resize: vertical;
+      min-height: 82px;
+      line-height: 1.5;
+    }
+    .search-input {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 12px center;
+      padding-left: 38px;
+      height: 40px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 15px;
+      min-height: 38px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .btn-sm {
+      font-size: 12px;
+      padding: 6px 12px;
+      min-height: 32px;
+      border-radius: var(--radius-sm);
+    }
+    .btn-block { width: 100%; }
+    .btn-dark { background: var(--accent); color: #ffffff; }
+    .btn-dark:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary { background: var(--brand); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-hover); }
+    .btn-emerald { background: var(--emerald); color: #ffffff; }
+    .btn-emerald:hover:not(:disabled) { background: var(--emerald-hover); }
+    .btn-amber { background: var(--accent); color: #ffffff; }
+    .btn-amber:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-sky { background: var(--sky); color: #ffffff; }
+    .btn-sky:hover:not(:disabled) { background: var(--sky-hover); }
+    .btn-indigo { background: var(--indigo); color: #ffffff; }
+    .btn-indigo:hover:not(:disabled) { background: var(--indigo-hover); }
+    .btn-purple { background: var(--accent); color: #ffffff; }
+    .btn-purple:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-danger-outline {
+      background: var(--surface);
+      border-color: var(--brand-border);
+      color: var(--brand-text);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--brand-soft);
+      border-color: #fda4af;
+    }
+    .btn-amber-outline {
+      background: var(--surface);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+    .btn-amber-outline:hover:not(:disabled) {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+    }
+    .btn-ghost {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-color: #b7c3d3;
+    }
+
+    /* App Shell: Fixed Sidebar + Main Column */
+    .admin-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: fixed;
+      inset: 0 auto 0 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+    }
+    .sidebar-brand {
+      height: var(--topbar-h);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-group-label {
+      margin: 0 0 4px;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dim);
+      letter-spacing: 0.02em;
+    }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .nav-item:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+    .nav-item svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+    .nav-label {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: var(--brand);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .nav-item.active-finance,
+    .nav-item.active-qris,
+    .nav-item.active-verified,
+    .nav-item.active-payout,
+    .nav-item.active-moderation,
+    .nav-item.active-botlive {
+      background: var(--surface-muted);
+      color: var(--text);
+      font-weight: 700;
+      border-color: var(--border);
+    }
+    .nav-item.active-finance svg,
+    .nav-item.active-qris svg,
+    .nav-item.active-verified svg,
+    .nav-item.active-payout svg,
+    .nav-item.active-moderation svg,
+    .nav-item.active-botlive svg {
+      color: var(--text);
+      opacity: 1;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .admin-identity-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+    .admin-role-label {
+      font-size: 11px;
+      color: var(--dim);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .topbar-user {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Content Column */
+    .workspace-col {
+      flex: 1;
+      min-width: 0;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--topbar-h);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 28px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .topbar-mobile-mark {
+      display: none;
+    }
+    .breadcrumb-root {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .breadcrumb-sep {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .topbar-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .mobile-logout-btn {
+      display: none;
+    }
+
+    .main {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 28px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      text-wrap: balance;
+    }
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Alert Banners */
+    .banner {
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+    .banner-error {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+      color: var(--brand-text);
+    }
+    .banner-ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    /* Segmented Controls (Finance Subtabs & Filter Tabs) */
+    .subtabs {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3px;
+      align-self: flex-start;
+      min-width: 300px;
+    }
+    .subtab-btn {
+      height: 34px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .subtab-btn:hover {
+      color: var(--text);
+    }
+    .subtab-btn.active-topup,
+    .subtab-btn.active-withdraw {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Flat Divided KPI Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .stat-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-card:last-child {
+      border-right: none;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .stat-value {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-card.pending .stat-value { color: var(--amber-text); }
+    .stat-card.approved .stat-value { color: var(--emerald-text); }
+    .stat-card.verified .stat-value { color: var(--sky-text); }
+    .stat-card.danger .stat-value { color: var(--brand-text); }
+    .stat-card.indigo .stat-value { color: var(--indigo-text); }
+
+    /* Toolbar & Filter Tabs */
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3px;
+    }
+    .filter-tab {
+      height: 34px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 8px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .filter-tab:hover {
+      color: var(--text);
+    }
+    .filter-tab.active,
+    .filter-tab.active-wd,
+    .filter-tab.active-users,
+    .filter-tab.active-payout,
+    .filter-tab.active-mod {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--dim);
+    }
+    .filter-tab.active .filter-count,
+    .filter-tab.active-wd .filter-count,
+    .filter-tab.active-users .filter-count,
+    .filter-tab.active-payout .filter-count,
+    .filter-tab.active-mod .filter-count,
+    .subtab-btn.active-topup .filter-count,
+    .subtab-btn.active-withdraw .filter-count {
+      color: var(--text-secondary);
+    }
+
+    /* Clean Single-Elevation List Cards */
+    .req-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .botlive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    .req-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s ease;
+    }
+    .req-card:hover {
+      border-color: var(--border-strong);
+    }
+    .req-card.blocked-card {
+      border-color: var(--brand-border);
+      background: #fffdfd;
+    }
+    .req-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .req-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .req-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .req-meta {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .badge-pending { background: var(--amber-soft); color: var(--amber-text); }
+    .badge-approved { background: var(--emerald-soft); color: var(--emerald-text); }
+    .badge-rejected { background: var(--brand-soft); color: var(--brand-text); }
+    .badge-verified { background: var(--sky-soft); color: var(--sky-text); }
+    .badge-regular { background: var(--surface-muted); color: var(--muted); }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo-text); }
+
+    /* Flatten nested panels using subtle tonal tint instead of borders inside borders */
+    .req-box {
+      background: var(--surface-subtle);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .req-coins {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .req-price {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .req-method {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+    }
+    .req-id {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--dim);
+      font-family: var(--font-mono);
+      text-align: right;
+    }
+    .req-note-box {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .req-note-box.warn {
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+    .req-note-box.danger {
+      background: var(--brand-soft);
+      color: #9f1239;
+    }
+    .req-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .inline-panel {
+      background: var(--surface-subtle);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+    .req-reviewed {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      padding-top: 10px;
+      border-top: 1px solid var(--surface-muted);
+    }
+    .empty {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Bot Media Previews */
+    .bot-slot-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+    .bot-avatar-preview {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .bot-media-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .bot-cover-preview {
+      width: 68px;
+      height: 92px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: #0f172a;
+      flex-shrink: 0;
+    }
+    .bot-video-preview {
+      width: 100%;
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: var(--radius);
+      background: #0f172a;
+    }
+    .bot-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .bot-toolbar .search-input {
+      flex: 1 1 260px;
+      margin-bottom: 0;
+    }
+    .bot-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .bot-card-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+    .bot-card-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .bot-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .bot-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .bot-title-preview {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
+    }
+    .bot-empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* QRIS Settings: Clean 2-Column Split */
+    .qris-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: start;
+      box-shadow: var(--shadow-xs);
+    }
+    .qris-preview-area {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .qris-form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .qris-frame {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .qris-frame img {
+      display: block;
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .qris-placeholder {
+      width: 220px;
+      height: 220px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 12.5px;
+      background: var(--surface);
+    }
+    .qris-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .hint {
+      margin: 0;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.4;
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-navbar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+    }
+    .mnav-item {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: var(--radius-sm);
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.15;
+      text-align: center;
+    }
+    .mnav-item svg {
+      width: 18px;
+      height: 18px;
+    }
+    .mnav-item.active-finance,
+    .mnav-item.active-qris,
+    .mnav-item.active-verified,
+    .mnav-item.active-payout,
+    .mnav-item.active-moderation,
+    .mnav-item.active-botlive {
+      color: var(--text);
+      background: var(--surface-muted);
+      font-weight: 700;
+    }
+    .mnav-badge {
+      position: absolute;
+      top: 2px;
+      right: 12%;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 1120px) {
+      .botlive-grid {
+        grid-template-columns: 1fr;
+      }
+      .qris-card {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .workspace-col { margin-left: 0; }
+      .mobile-navbar { display: grid; }
+      .topbar { padding: 0 16px; }
+      .topbar-mobile-mark { display: inline-flex; width: 30px; height: 30px; font-size: 13px; border-radius: 8px; }
+      .breadcrumb-root, .breadcrumb-sep { display: none; }
+      .mobile-logout-btn { display: inline-flex; }
+      .main { padding: 18px 16px 96px; }
+    }
+    @media (max-width: 600px) {
+      .subtabs { width: 100%; min-width: 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .stat-card { padding: 14px 12px; }
+      .stat-value { font-size: 18px; }
+      .filter-tab { font-size: 11.5px; padding: 0 4px; }
+      .req-card { padding: 15px; }
+      .req-method, .req-id { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Checking Session -->
+  <div id="boot-view" class="login-wrap">
+    <p style="font-size:13px;color:#64748b;">Memeriksa akses admin...</p>
+  </div>
+
+  <!-- Standalone Admin PIN Login -->
+  <div id="login-view" class="login-wrap hidden">
+    <form id="login-form" class="login-card" autocomplete="off">
+      <div class="login-brand">
+        <span class="brand-mark">K</span>
+        <h1 class="login-title">Panel Admin</h1>
+      </div>
+      <p class="login-sub">Masukkan PIN untuk mengakses ruang kerja pengelola.</p>
+      <div id="login-error" class="banner banner-error hidden" style="margin-bottom:14px;"></div>
+      <div class="field">
+        <label for="login-pin">PIN Admin</label>
+        <input
+          id="login-pin"
+          class="input"
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="12"
+          required
+          placeholder="••••••"
+          style="text-align:center;font-family:var(--font-mono);font-size:22px;letter-spacing:0.4em;font-weight:600;padding:12px;"
+        />
+      </div>
+      <button id="login-submit" type="submit" class="btn btn-dark btn-block">Masuk</button>
+    </form>
+  </div>
+
+  <!-- Main Private Console -->
+  <div id="console-view" class="admin-shell hidden">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Navigasi Panel Admin">
+      <div class="sidebar-brand">
+        <span class="brand-mark">K</span>
+        <span class="sidebar-brand-title">KlipLive Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <p class="nav-group-label">Keuangan</p>
+          <button type="button" class="nav-item active-finance" data-nav="finance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span class="nav-label">Koin &amp; Penarikan</span>
+            <span id="nav-badge-finance" class="nav-badge hidden">0</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="qris">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>
+            <span class="nav-label">Pengaturan QR</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-label">Pengguna</p>
+          <button type="button" class="nav-item" data-nav="verified">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.6 3.5-.3 1.1 3.3 3.2 1.4-1 3.4 1 3.4-3.2 1.4-1.1 3.3-3.5-.3L12 22l-2.4-2.6-3.5.3-1.1-3.3-3.2-1.4 1-3.4-1-3.4 3.2-1.4 1.1-3.3 3.5.3L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span class="nav-label">Centang Biru &amp; LIVE</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="payout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 18h18M12 3l9 5H3l9-5z"/></svg>
+            <span class="nav-label">Bank / E-Wallet</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="moderation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span class="nav-label">Peringatan / Blokir</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-group-label">Siaran</p>
+          <button type="button" class="nav-item" data-nav="botlive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+            <span class="nav-label">Bot Live Lock</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-identity-wrap">
+          <div class="admin-role-label">Administrator</div>
+          <div id="admin-identity" class="topbar-user"></div>
+        </div>
+        <button id="btn-logout" type="button" class="btn btn-danger-outline btn-sm">Keluar</button>
+      </div>
+    </aside>
+
+    <!-- Right Workspace Column -->
+    <div class="workspace-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="brand-mark topbar-mobile-mark">K</span>
+          <span class="breadcrumb-root">Panel Admin</span>
+          <span class="breadcrumb-sep">/</span>
+          <h1 id="topbar-section-title" class="topbar-title">Koin &amp; Penarikan</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-refresh" type="button" class="btn btn-ghost btn-sm">Muat Ulang</button>
+          <button id="btn-logout-mobile" type="button" class="btn btn-danger-outline btn-sm mobile-logout-btn">Keluar</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <div id="console-error" class="banner banner-error hidden"></div>
+        <div id="console-ok" class="banner banner-ok hidden"></div>
+
+        <!-- 1. Konfirmasi Penarikan / Pembelian Koin -->
+        <section id="section-finance" class="section-block">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Konfirmasi Penarikan &amp; Pembelian Koin</h2>
+              <p class="section-sub">Setujui atau tolak isi ulang koin dan penarikan saldo pengguna.</p>
+            </div>
+            <div class="subtabs">
+              <button id="subtab-topup" type="button" class="subtab-btn active-topup">
+                <span>Pembelian Koin</span>
+                <span id="subtab-cnt-topup" class="filter-count">0</span>
+              </button>
+              <button id="subtab-withdraw" type="button" class="subtab-btn">
+                <span>Penarikan Saldo</span>
+                <span id="subtab-cnt-withdraw" class="filter-count">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Top-up Requests -->
+          <div id="panel-topup" class="section-block">
+            <div class="stats">
+              <div class="stat-card pending">
+                <div class="stat-label">Menunggu</div>
+                <div id="stat-pending" class="stat-value">0</div>
+              </div>
+              <div class="stat-card approved">
+                <div class="stat-label">Disetujui</div>
+                <div id="stat-approved" class="stat-value">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Total Koin</div>
+                <div id="stat-total-coins" class="stat-value">0</div>
+              </div>
+            </div>
+
+            <div class="filter-tabs" role="tablist">
+              <button type="button" class="filter-tab active" data-filter="pending">
+                <span>Menunggu</span><span id="cnt-pending" class="filter-count">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-filter="approved">
+                <span>Disetujui</span><span id="cnt-approved" class="filter-count">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-filter="rejected">
+                <span>Ditolak</span><span id="cnt-rejected" class="filter-count">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-filter="all">
+                <span>Semua</span><span id="cnt-all" class="filter-count">0</span>
+              </button>
+            </div>
+
+            <div id="req-list" class="req-list"></div>
+          </div>
+
+          <!-- Sub-panel: Balance Withdrawals -->
+          <div id="panel-withdraw" class="section-block hidden">
+            <div class="stats">
+              <div class="stat-card pending">
+                <div class="stat-label">Menunggu</div>
+                <div id="wd-stat-pending" class="stat-value">0</div>
+              </div>
+              <div class="stat-card approved">
+                <div class="stat-label">Sukses</div>
+                <div id="wd-stat-approved" class="stat-value">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Total Dibayar</div>
+                <div id="wd-stat-total-amount" class="stat-value">Rp0</div>
+              </div>
+            </div>
+
+            <div class="filter-tabs" role="tablist">
+              <button type="button" class="filter-tab active-wd" data-wd-filter="pending">
+                <span>Menunggu</span><span id="wd-cnt-pending" class="filter-count">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-wd-filter="approved">
+                <span>Sukses</span><span id="wd-cnt-approved" class="filter-count">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-wd-filter="rejected">
+                <span>Ditolak</span><span id="wd-cnt-rejected" class="filter-count">0</span>
+              </button>
+              <button type="button" class="filter-tab" data-wd-filter="all">
+                <span>Semua</span><span id="wd-cnt-all" class="filter-count">0</span>
+              </button>
+            </div>
+
+            <div id="wd-list" class="req-list"></div>
+          </div>
+        </section>
+
+        <!-- 2. Pengaturan QR -->
+        <section id="section-qris" class="section-block hidden">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Pengaturan QRIS Pembayaran</h2>
+              <p class="section-sub">Gambar QRIS yang disimpan akan langsung tampil saat pengguna membeli koin.</p>
+            </div>
+          </div>
+
+          <div class="qris-card">
+            <div class="qris-preview-area">
+              <div id="qris-preview-slot"></div>
+              <input id="qris-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+              <div class="qris-btn-row">
+                <button id="btn-pick-qris" type="button" class="btn btn-dark btn-sm">Unggah Gambar QRIS</button>
+                <button id="btn-remove-qris" type="button" class="btn btn-danger-outline btn-sm hidden">Hapus</button>
+              </div>
+              <p class="hint">Format PNG, JPG, atau WebP · Maksimal 4 MB</p>
+            </div>
+
+            <div class="qris-form-col">
+              <div class="field" style="margin-bottom:0;">
+                <label for="qris-merchant">Nama merchant / penerima</label>
+                <input id="qris-merchant" class="input" type="text" maxlength="80" placeholder="Contoh: KlipLive Official" />
+              </div>
+
+              <div class="field" style="margin-bottom:0;">
+                <label for="qris-instructions">Instruksi pembayaran</label>
+                <textarea id="qris-instructions" class="textarea" maxlength="400" placeholder="Tuliskan petunjuk pembayaran QRIS..."></textarea>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;">
+                <button id="btn-save-qris" type="button" class="btn btn-emerald">Simpan Pengaturan QRIS</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Pengaturan Centang Biru & Izin LIVE -->
+        <section id="section-verified" class="section-block hidden">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Centang Biru &amp; Izin LIVE</h2>
+              <p class="section-sub">Kelola lencana verifikasi serta persetujuan siaran LIVE untuk akun dengan pengikut di bawah 100.</p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <div class="stat-label">Total Akun</div>
+              <div id="usr-stat-total" class="stat-value">0</div>
+            </div>
+            <div class="stat-card verified">
+              <div class="stat-label">Centang Biru</div>
+              <div id="usr-stat-verified" class="stat-value">0</div>
+            </div>
+            <div class="stat-card approved">
+              <div class="stat-label">Disetujui LIVE</div>
+              <div id="usr-stat-live" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <input
+            id="usr-search"
+            type="search"
+            maxlength="60"
+            class="input search-input"
+            placeholder="Cari username atau nama akun..."
+            autocomplete="off"
+          />
+
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab active-users" data-usr-filter="all">
+              <span>Semua</span><span id="usr-cnt-all" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-usr-filter="verified">
+              <span>Centang Biru</span><span id="usr-cnt-verified" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-usr-filter="unverified">
+              <span>Biasa</span><span id="usr-cnt-unverified" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-usr-filter="live-approved">
+              <span>Izin LIVE</span><span id="usr-cnt-live" class="filter-count">0</span>
+            </button>
+          </div>
+
+          <div id="usr-list" class="req-list"></div>
+        </section>
+
+        <!-- 4. Edit Bank / E-Wallet User -->
+        <section id="section-payout" class="section-block hidden">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Bank / E-Wallet Pengguna</h2>
+              <p class="section-sub">Lihat, ubah, atau hapus data rekening bank dan e-wallet milik pengguna.</p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <div class="stat-label">Total Akun</div>
+              <div id="pay-stat-total" class="stat-value">0</div>
+            </div>
+            <div class="stat-card indigo">
+              <div class="stat-label">Sudah Diatur</div>
+              <div id="pay-stat-saved" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Belum Diatur</div>
+              <div id="pay-stat-empty" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <input
+            id="pay-search"
+            type="search"
+            maxlength="60"
+            class="input search-input"
+            placeholder="Cari username, nama, bank, atau nomor rekening/e-wallet..."
+            autocomplete="off"
+          />
+
+          <div class="filter-tabs" role="tablist" style="grid-template-columns:1fr 1fr;max-width:420px;">
+            <button type="button" class="filter-tab active-payout" data-pay-filter="all">
+              <span>Semua Akun</span><span id="pay-cnt-all" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-pay-filter="payout">
+              <span>Punya Data</span><span id="pay-cnt-saved" class="filter-count">0</span>
+            </button>
+          </div>
+
+          <div id="pay-list" class="req-list"></div>
+        </section>
+
+        <!-- 5. Peringatan / Blokir Akun User -->
+        <section id="section-moderation" class="section-block hidden">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Peringatan &amp; Blokir Akun</h2>
+              <p class="section-sub">Kirim peringatan langsung ke akun pengguna atau blokir maupun buka blokir akses.</p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <div class="stat-label">Total Akun</div>
+              <div id="mod-stat-total" class="stat-value">0</div>
+            </div>
+            <div class="stat-card pending">
+              <div class="stat-label">Diperingatkan</div>
+              <div id="mod-stat-warned" class="stat-value">0</div>
+            </div>
+            <div class="stat-card danger">
+              <div class="stat-label">Diblokir</div>
+              <div id="mod-stat-blocked" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <input
+            id="mod-search"
+            type="search"
+            maxlength="60"
+            class="input search-input"
+            placeholder="Cari username atau nama akun..."
+            autocomplete="off"
+          />
+
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab active-mod" data-mod-filter="all">
+              <span>Semua</span><span id="mod-cnt-all" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-mod-filter="active">
+              <span>Aktif</span><span id="mod-cnt-active" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-mod-filter="warned">
+              <span>Diperingatkan</span><span id="mod-cnt-warned" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-mod-filter="blocked">
+              <span>Diblokir</span><span id="mod-cnt-blocked" class="filter-count">0</span>
+            </button>
+          </div>
+
+          <div id="mod-list" class="req-list"></div>
+        </section>
+
+        <!-- 6. Kelola 18 Akun Bot Live Lock -->
+        <section id="section-botlive" class="section-block hidden">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Akun Bot Live Lock</h2>
+              <p class="section-sub">Kelola 18 room Live Lock: nama, username, judul, koin masuk, rentang penonton real-time, foto profil, cover, dan video.</p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <div class="stat-label">Total Akun Bot</div>
+              <div id="bot-stat-total" class="stat-value">0</div>
+            </div>
+            <div class="stat-card approved">
+              <div class="stat-label">Aktif LIVE</div>
+              <div id="bot-stat-active" class="stat-value">0</div>
+            </div>
+            <div class="stat-card verified">
+              <div class="stat-label">Dengan Video</div>
+              <div id="bot-stat-video" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <div class="bot-toolbar">
+            <input
+              id="bot-search"
+              type="search"
+              maxlength="60"
+              class="input search-input"
+              placeholder="Cari nomor slot, nama, username, atau judul siaran..."
+              autocomplete="off"
+            />
+            <div class="bot-toolbar-actions">
+              <button id="btn-bot-expand-all" type="button" class="btn btn-ghost btn-sm">Buka Semua</button>
+              <button id="btn-bot-collapse-all" type="button" class="btn btn-ghost btn-sm">Tutup Semua</button>
+            </div>
+          </div>
+
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab active-users" data-bot-filter="all">
+              <span>Semua</span><span id="bot-cnt-all" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-bot-filter="active">
+              <span>Aktif LIVE</span><span id="bot-cnt-active" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-bot-filter="inactive">
+              <span>Nonaktif</span><span id="bot-cnt-inactive" class="filter-count">0</span>
+            </button>
+            <button type="button" class="filter-tab" data-bot-filter="with-video">
+              <span>Ada Video</span><span id="bot-cnt-video" class="filter-count">0</span>
+            </button>
+          </div>
+
+          <div id="botlive-list" class="botlive-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 6-Item Mobile Bottom Navbar -->
+    <nav class="mobile-navbar" aria-label="Navigasi Bawah Admin">
+      <button type="button" class="mnav-item active-finance" data-nav="finance">
+        <span id="mnav-badge-finance" class="mnav-badge hidden">0</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Transaksi</span>
+      </button>
+      <button type="button" class="mnav-item" data-nav="qris">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>
+        <span>QR</span>
+      </button>
+      <button type="button" class="mnav-item" data-nav="verified">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.6 3.5-.3 1.1 3.3 3.2 1.4-1 3.4 1 3.4-3.2 1.4-1.1 3.3-3.5-.3L12 22l-2.4-2.6-3.5.3-1.1-3.3-3.2-1.4 1-3.4-1-3.4 3.2-1.4 1.1-3.3 3.5.3L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>Centang</span>
+      </button>
+      <button type="button" class="mnav-item" data-nav="payout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 18h18M12 3l9 5H3l9-5z"/></svg>
+        <span>Bank</span>
+      </button>
+      <button type="button" class="mnav-item" data-nav="moderation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Blokir</span>
+      </button>
+      <button type="button" class="mnav-item" data-nav="botlive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+        <span>Bot Lock</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const API_BASE = '__ADMIN_API_BASE__';
+      const MAX_QRIS_BYTES = 4 * 1024 * 1024;
+      const ALLOWED_MIME = new Set(['image/png', 'image/jpeg', 'image/webp']);
+      const PAYOUT_METHODS = ['PayPal', 'DANA', 'Bank', 'GoPay', 'OVO', 'ShopeePay', 'Transfer Bank'];
+      const WD_EDIT_METHODS = [
+        'PayPal',
+        'DANA',
+        'Bank',
+        'GoPay',
+        'OVO',
+        'ShopeePay',
+        'Transfer Bank',
+        'BCA',
+        'BRI',
+        'BNI',
+        'Mandiri',
+        'BSI',
+        'Bank Lainnya',
+      ];
+
+      const VALID_SECTIONS = new Set(['finance', 'qris', 'verified', 'payout', 'moderation', 'botlive']);
+      function readSavedAdminSection() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const urlSec = params.get('section');
+          if (urlSec && VALID_SECTIONS.has(urlSec)) return urlSec;
+          const saved = window.localStorage.getItem('kliplive_admin_section');
+          if (saved && VALID_SECTIONS.has(saved)) return saved;
+        } catch (_e) {}
+        return 'finance';
+      }
+      function readSavedFinanceSub() {
+        try {
+          const saved = window.localStorage.getItem('kliplive_admin_finance_sub');
+          if (saved === 'topup' || saved === 'withdraw') return saved;
+        } catch (_e) {}
+        return 'topup';
+      }
+
+      let authToken = null;
+      let activeSection = readSavedAdminSection();
+      let activeFinanceSub = readSavedFinanceSub();
+      let activeFilter = 'pending';
+      let activeWdFilter = 'pending';
+      let activeUsrFilter = 'all';
+      let activePayFilter = 'all';
+      let activeModFilter = 'all';
+      let pendingTopupCount = 0;
+      let pendingWithdrawCount = 0;
+      let searchTimers = {};
+      let busyAction = false;
+
+      let currentQris = {
+        imageUrl: null,
+        merchantName: '',
+        instructions: '',
+        updatedAt: 0,
+      };
+      let pendingImageDataUrl = null;
+      let removeImageQueued = false;
+
+      const bootView = document.getElementById('boot-view');
+      const loginView = document.getElementById('login-view');
+      const consoleView = document.getElementById('console-view');
+      const loginForm = document.getElementById('login-form');
+      const loginPin = document.getElementById('login-pin');
+      const loginError = document.getElementById('login-error');
+      const loginSubmit = document.getElementById('login-submit');
+
+      const adminIdentity = document.getElementById('admin-identity');
+      const topbarSectionTitle = document.getElementById('topbar-section-title');
+      const btnRefresh = document.getElementById('btn-refresh');
+      const btnLogout = document.getElementById('btn-logout');
+      const btnLogoutMobile = document.getElementById('btn-logout-mobile');
+      const consoleError = document.getElementById('console-error');
+      const consoleOk = document.getElementById('console-ok');
+
+      const navBadgeFinance = document.getElementById('nav-badge-finance');
+      const mnavBadgeFinance = document.getElementById('mnav-badge-finance');
+
+      const sectionFinance = document.getElementById('section-finance');
+      const sectionQris = document.getElementById('section-qris');
+      const sectionVerified = document.getElementById('section-verified');
+      const sectionPayout = document.getElementById('section-payout');
+      const sectionModeration = document.getElementById('section-moderation');
+      const sectionBotlive = document.getElementById('section-botlive');
+      const botliveList = document.getElementById('botlive-list');
+      const botStatTotal = document.getElementById('bot-stat-total');
+      const botStatActive = document.getElementById('bot-stat-active');
+      const botStatVideo = document.getElementById('bot-stat-video');
+      const botCntAll = document.getElementById('bot-cnt-all');
+      const botCntActive = document.getElementById('bot-cnt-active');
+      const botCntInactive = document.getElementById('bot-cnt-inactive');
+      const botCntVideo = document.getElementById('bot-cnt-video');
+      const botSearch = document.getElementById('bot-search');
+      const btnBotExpandAll = document.getElementById('btn-bot-expand-all');
+      const btnBotCollapseAll = document.getElementById('btn-bot-collapse-all');
+
+      const subtabTopup = document.getElementById('subtab-topup');
+      const subtabWithdraw = document.getElementById('subtab-withdraw');
+      const subtabCntTopup = document.getElementById('subtab-cnt-topup');
+      const subtabCntWithdraw = document.getElementById('subtab-cnt-withdraw');
+      const panelTopup = document.getElementById('panel-topup');
+      const panelWithdraw = document.getElementById('panel-withdraw');
+
+      const statPending = document.getElementById('stat-pending');
+      const statApproved = document.getElementById('stat-approved');
+      const statTotalCoins = document.getElementById('stat-total-coins');
+      const cntPending = document.getElementById('cnt-pending');
+      const cntApproved = document.getElementById('cnt-approved');
+      const cntRejected = document.getElementById('cnt-rejected');
+      const cntAll = document.getElementById('cnt-all');
+      const reqList = document.getElementById('req-list');
+
+      const wdStatPending = document.getElementById('wd-stat-pending');
+      const wdStatApproved = document.getElementById('wd-stat-approved');
+      const wdStatTotalAmount = document.getElementById('wd-stat-total-amount');
+      const wdCntPending = document.getElementById('wd-cnt-pending');
+      const wdCntApproved = document.getElementById('wd-cnt-approved');
+      const wdCntRejected = document.getElementById('wd-cnt-rejected');
+      const wdCntAll = document.getElementById('wd-cnt-all');
+      const wdList = document.getElementById('wd-list');
+
+      const usrStatTotal = document.getElementById('usr-stat-total');
+      const usrStatVerified = document.getElementById('usr-stat-verified');
+      const usrStatLive = document.getElementById('usr-stat-live');
+      const usrCntAll = document.getElementById('usr-cnt-all');
+      const usrCntVerified = document.getElementById('usr-cnt-verified');
+      const usrCntUnverified = document.getElementById('usr-cnt-unverified');
+      const usrCntLive = document.getElementById('usr-cnt-live');
+      const usrSearch = document.getElementById('usr-search');
+      const usrList = document.getElementById('usr-list');
+
+      const payStatTotal = document.getElementById('pay-stat-total');
+      const payStatSaved = document.getElementById('pay-stat-saved');
+      const payStatEmpty = document.getElementById('pay-stat-empty');
+      const payCntAll = document.getElementById('pay-cnt-all');
+      const payCntSaved = document.getElementById('pay-cnt-saved');
+      const paySearch = document.getElementById('pay-search');
+      const payList = document.getElementById('pay-list');
+
+      const modStatTotal = document.getElementById('mod-stat-total');
+      const modStatWarned = document.getElementById('mod-stat-warned');
+      const modStatBlocked = document.getElementById('mod-stat-blocked');
+      const modCntAll = document.getElementById('mod-cnt-all');
+      const modCntActive = document.getElementById('mod-cnt-active');
+      const modCntWarned = document.getElementById('mod-cnt-warned');
+      const modCntBlocked = document.getElementById('mod-cnt-blocked');
+      const modSearch = document.getElementById('mod-search');
+      const modList = document.getElementById('mod-list');
+
+      const qrisPreviewSlot = document.getElementById('qris-preview-slot');
+      const qrisFileInput = document.getElementById('qris-file-input');
+      const btnPickQris = document.getElementById('btn-pick-qris');
+      const btnRemoveQris = document.getElementById('btn-remove-qris');
+      const qrisMerchant = document.getElementById('qris-merchant');
+      const qrisInstructions = document.getElementById('qris-instructions');
+      const btnSaveQris = document.getElementById('btn-save-qris');
+
+      function showBanner(el, msg) {
+        if (!msg) {
+          el.classList.add('hidden');
+          el.textContent = '';
+          return;
+        }
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+
+      function clearAlerts() {
+        showBanner(consoleError, '');
+        showBanner(consoleOk, '');
+      }
+
+      function formatDateTimeId(ts) {
+        if (!ts) return '-';
+        return new Date(ts).toLocaleString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+      }
+
+      function formatRupiah(amount) {
+        return 'Rp' + Number(amount || 0).toLocaleString('id-ID');
+      }
+
+      function safeColor(color) {
+        return /^#[0-9a-fA-F]{3,8}$/.test(color || '') ? color : '#3f3f46';
+      }
+
+      function safeImageUrl(url) {
+        if (typeof url !== 'string' || !url.trim()) return null;
+        const trimmed = url.trim();
+        if (trimmed.startsWith('data:image/png;base64,') || trimmed.startsWith('data:image/jpeg;base64,') || trimmed.startsWith('data:image/webp;base64,')) {
+          return trimmed;
+        }
+        if (trimmed.startsWith('/')) return trimmed;
+        if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) return trimmed;
+        return null;
+      }
+
+      function authHeaders(extra) {
+        const h = Object.assign({ 'X-Requested-With': 'XMLHttpRequest' }, extra || {});
+        if (authToken) h['Authorization'] = 'Bearer ' + authToken;
+        return h;
+      }
+
+      function handleUnauthorized() {
+        authToken = null;
+        showLogin('Sesi berakhir atau tidak memiliki akses.');
+      }
+
+      function updateFinanceBadges() {
+        const total = pendingTopupCount + pendingWithdrawCount;
+        subtabCntTopup.textContent = String(pendingTopupCount);
+        subtabCntWithdraw.textContent = String(pendingWithdrawCount);
+        if (total > 0) {
+          navBadgeFinance.textContent = String(total);
+          navBadgeFinance.classList.remove('hidden');
+          mnavBadgeFinance.textContent = String(total);
+          mnavBadgeFinance.classList.remove('hidden');
+        } else {
+          navBadgeFinance.classList.add('hidden');
+          mnavBadgeFinance.classList.add('hidden');
+        }
+      }
+
+      function showLogin(errorMsg) {
+        bootView.classList.add('hidden');
+        consoleView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+        showBanner(loginError, errorMsg || '');
+      }
+
+      function showConsole(user) {
+        bootView.classList.add('hidden');
+        loginView.classList.add('hidden');
+        consoleView.classList.remove('hidden');
+        adminIdentity.textContent = user && user.username ? '@' + user.username : '';
+        clearAlerts();
+        setSection(activeSection);
+        if (activeSection !== 'finance') {
+          void refreshFinanceBadgeCounts();
+        }
+      }
+
+      async function checkSession() {
+        try {
+          const res = await fetch(API_BASE + '/session', {
+            credentials: 'include',
+            headers: authHeaders(),
+          });
+          if (!res.ok) {
+            showLogin('');
+            return;
+          }
+          const data = await res.json();
+          showConsole(data.user);
+        } catch (_err) {
+          showLogin('');
+        }
+      }
+
+      async function refreshFinanceBadgeCounts() {
+        try {
+          const [topRes, wdRes] = await Promise.all([
+            fetch(API_BASE + '/topup-requests?status=pending', { credentials: 'include', headers: authHeaders() }),
+            fetch(API_BASE + '/withdrawals?status=pending', { credentials: 'include', headers: authHeaders() }),
+          ]);
+          if (topRes.ok) {
+            const d = await topRes.json();
+            pendingTopupCount = Number((d.counts && d.counts.pending) || 0);
+          }
+          if (wdRes.ok) {
+            const d = await wdRes.json();
+            pendingWithdrawCount = Number((d.counts && d.counts.pending) || 0);
+          }
+          updateFinanceBadges();
+        } catch (_err) {
+          // Ignore background badge count failures
+        }
+      }
+
+      function setFinanceSub(sub) {
+        activeFinanceSub = sub;
+        try { window.localStorage.setItem('kliplive_admin_finance_sub', sub); } catch (_e) {}
+        subtabTopup.className = 'subtab-btn' + (sub === 'topup' ? ' active-topup' : '');
+        subtabWithdraw.className = 'subtab-btn' + (sub === 'withdraw' ? ' active-withdraw' : '');
+        panelTopup.classList.toggle('hidden', sub !== 'topup');
+        panelWithdraw.classList.toggle('hidden', sub !== 'withdraw');
+        if (sub === 'topup') loadRequests();
+        else loadWithdrawals();
+      }
+
+      const SECTION_TITLES = {
+        finance: 'Koin & Penarikan',
+        qris: 'Pengaturan QR',
+        verified: 'Centang Biru & LIVE',
+        payout: 'Bank / E-Wallet',
+        moderation: 'Peringatan / Blokir',
+        botlive: 'Bot Live Lock',
+      };
+
+      function setSection(next) {
+        activeSection = VALID_SECTIONS.has(next) ? next : 'finance';
+        if (topbarSectionTitle) {
+          topbarSectionTitle.textContent = SECTION_TITLES[activeSection] || 'Panel Admin';
+        }
+        try {
+          window.localStorage.setItem('kliplive_admin_section', activeSection);
+          const params = new URLSearchParams(window.location.search);
+          params.set('section', activeSection);
+          const nextUrl = window.location.pathname + '?' + params.toString() + window.location.hash;
+          window.history.replaceState(null, '', nextUrl);
+        } catch (_e) {}
+        clearAlerts();
+
+        sectionFinance.classList.toggle('hidden', activeSection !== 'finance');
+        sectionQris.classList.toggle('hidden', activeSection !== 'qris');
+        sectionVerified.classList.toggle('hidden', activeSection !== 'verified');
+        sectionPayout.classList.toggle('hidden', activeSection !== 'payout');
+        sectionModeration.classList.toggle('hidden', activeSection !== 'moderation');
+        sectionBotlive.classList.toggle('hidden', activeSection !== 'botlive');
+
+        document.querySelectorAll('[data-nav]').forEach(function (btn) {
+          const isMobile = btn.classList.contains('mnav-item');
+          const key = btn.getAttribute('data-nav');
+          btn.className = isMobile ? 'mnav-item' : 'nav-item';
+          if (key === activeSection) {
+            btn.classList.add('active-' + activeSection);
+          }
+        });
+
+        if (activeSection === 'finance') {
+          void loadRequests();
+          void loadWithdrawals();
+          setFinanceSub(activeFinanceSub);
+        } else if (activeSection === 'qris') {
+          void loadQris();
+        } else if (activeSection === 'verified') {
+          void loadVerifiedUsers();
+        } else if (activeSection === 'payout') {
+          void loadPayoutUsers();
+        } else if (activeSection === 'moderation') {
+          void loadModerationUsers();
+        } else if (activeSection === 'botlive') {
+          void loadBotLiveSlots();
+        }
+      }
+
+      function makeUserAvatar(name, color) {
+        const avatar = document.createElement('div');
+        avatar.className = 'avatar';
+        avatar.style.background = safeColor(color);
+        avatar.textContent = String(name || 'U').slice(0, 1).toUpperCase();
+        return avatar;
+      }
+
+      function formatPayoutLabel(pa) {
+        if (!pa) return 'Belum diatur';
+        const bank = pa.method === 'Transfer Bank' && pa.bankName ? ' (' + pa.bankName + ')' : '';
+        return pa.method + bank + ' · ' + pa.accountName + ' · ' + pa.accountNumber;
+      }
+
+      /* 1A. Pembelian Koin */
+      function renderRequests(requests, counts) {
+        pendingTopupCount = Number(counts.pending || 0);
+        updateFinanceBadges();
+
+        statPending.textContent = String(counts.pending || 0);
+        statApproved.textContent = String(counts.approved || 0);
+        statTotalCoins.textContent = Number(counts.totalApprovedCoins || 0).toLocaleString('id-ID');
+        cntPending.textContent = String(counts.pending || 0);
+        cntApproved.textContent = String(counts.approved || 0);
+        cntRejected.textContent = String(counts.rejected || 0);
+        cntAll.textContent = String((counts.pending || 0) + (counts.approved || 0) + (counts.rejected || 0));
+
+        reqList.replaceChildren();
+        if (!requests || requests.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent =
+            activeFilter === 'pending'
+              ? 'Tidak ada pengajuan pembelian koin menunggu persetujuan.'
+              : 'Belum ada data pengajuan pada kategori ini.';
+          reqList.appendChild(empty);
+          return;
+        }
+
+        for (const req of requests) {
+          const card = document.createElement('article');
+          card.className = 'req-card';
+
+          const head = document.createElement('div');
+          head.className = 'req-head';
+
+          const userWrap = document.createElement('div');
+          userWrap.className = 'req-user';
+          const avatar = makeUserAvatar(req.displayName, req.avatarColor);
+          const userMeta = document.createElement('div');
+          userMeta.style.minWidth = '0';
+          const nameEl = document.createElement('p');
+          nameEl.className = 'req-name';
+          nameEl.textContent = req.displayName || 'Pengguna';
+          const subEl = document.createElement('p');
+          subEl.className = 'req-meta';
+          subEl.textContent = '@' + (req.username || 'user') + ' · ' + formatDateTimeId(req.createdAt);
+          userMeta.append(nameEl, subEl);
+          userWrap.append(avatar, userMeta);
+
+          const badge = document.createElement('span');
+          if (req.status === 'approved') {
+            badge.className = 'badge badge-approved';
+            badge.textContent = 'Disetujui';
+          } else if (req.status === 'rejected') {
+            badge.className = 'badge badge-rejected';
+            badge.textContent = 'Ditolak';
+          } else {
+            badge.className = 'badge badge-pending';
+            badge.textContent = 'Menunggu';
+          }
+          head.append(userWrap, badge);
+
+          const box = document.createElement('div');
+          box.className = 'req-box';
+          const leftBox = document.createElement('div');
+          const coinsEl = document.createElement('p');
+          coinsEl.className = 'req-coins';
+          coinsEl.textContent = '+' + Number(req.coins || 0).toLocaleString('id-ID') + ' Koin';
+          const priceEl = document.createElement('p');
+          priceEl.className = 'req-price';
+          priceEl.textContent = req.priceLabel || '';
+          leftBox.append(coinsEl, priceEl);
+
+          const rightBox = document.createElement('div');
+          const methodEl = document.createElement('p');
+          methodEl.className = 'req-method';
+          methodEl.textContent = req.paymentMethod || 'QRIS';
+          const idEl = document.createElement('p');
+          idEl.className = 'req-id';
+          idEl.textContent = 'ID: ' + (req.id || '');
+          rightBox.append(methodEl, idEl);
+          box.append(leftBox, rightBox);
+
+          card.append(head, box);
+
+          if (req.paymentNote) {
+            const noteBox = document.createElement('div');
+            noteBox.className = 'req-note-box';
+            noteBox.textContent = 'Catatan pengirim: ' + req.paymentNote;
+            card.appendChild(noteBox);
+          }
+
+          if (req.status === 'pending') {
+            const noteInput = document.createElement('input');
+            noteInput.type = 'text';
+            noteInput.maxLength = 200;
+            noteInput.className = 'input';
+            noteInput.style.fontSize = '12.5px';
+            noteInput.placeholder = 'Catatan admin (opsional)';
+
+            const actions = document.createElement('div');
+            actions.className = 'req-actions';
+
+            const btnReject = document.createElement('button');
+            btnReject.type = 'button';
+            btnReject.className = 'btn btn-danger-outline';
+            btnReject.textContent = 'Tolak';
+            btnReject.addEventListener('click', function () {
+              processDecision(req.id, 'reject', noteInput.value.trim());
+            });
+
+            const btnApprove = document.createElement('button');
+            btnApprove.type = 'button';
+            btnApprove.className = 'btn btn-emerald';
+            btnApprove.textContent = 'Setujui';
+            btnApprove.addEventListener('click', function () {
+              processDecision(req.id, 'approve', noteInput.value.trim());
+            });
+
+            actions.append(btnReject, btnApprove);
+            card.append(noteInput, actions);
+          } else {
+            const rev = document.createElement('div');
+            rev.className = 'req-reviewed';
+            if (req.adminNote) {
+              const p1 = document.createElement('div');
+              p1.style.color = '#334155';
+              p1.textContent = 'Catatan admin: ' + req.adminNote;
+              rev.appendChild(p1);
+            }
+            if (req.reviewedBy && req.reviewedAt) {
+              const p2 = document.createElement('div');
+              p2.textContent = 'Diproses oleh @' + req.reviewedBy + ' · ' + formatDateTimeId(req.reviewedAt);
+              rev.appendChild(p2);
+            }
+            card.appendChild(rev);
+          }
+
+          reqList.appendChild(card);
+        }
+      }
+
+      async function loadRequests() {
+        try {
+          const res = await fetch(
+            API_BASE + '/topup-requests?status=' + encodeURIComponent(activeFilter),
+            { credentials: 'include', headers: authHeaders() }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memuat pengajuan koin.');
+            return;
+          }
+          renderRequests(data.requests || [], data.counts || {});
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        }
+      }
+
+      async function processDecision(requestId, decision, adminNote) {
+        if (busyAction) return;
+        busyAction = true;
+        clearAlerts();
+        try {
+          const res = await fetch(
+            API_BASE + '/topup-requests/' + encodeURIComponent(requestId) + '/' + decision,
+            {
+              method: 'POST',
+              credentials: 'include',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ adminNote: adminNote }),
+            }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memproses pengajuan.');
+            return;
+          }
+          showBanner(
+            consoleOk,
+            decision === 'approve'
+              ? 'Pembelian koin disetujui dan saldo pengguna telah ditambahkan.'
+              : 'Pengajuan pembelian koin ditolak.'
+          );
+          await loadRequests();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          busyAction = false;
+        }
+      }
+
+      /* 1B. Penarikan Saldo */
+      function renderWithdrawals(withdrawals, counts) {
+        pendingWithdrawCount = Number(counts.pending || 0);
+        updateFinanceBadges();
+
+        wdStatPending.textContent = String(counts.pending || 0);
+        wdStatApproved.textContent = String(counts.approved || 0);
+        wdStatTotalAmount.textContent = formatRupiah(counts.totalApprovedAmount || 0);
+        wdCntPending.textContent = String(counts.pending || 0);
+        wdCntApproved.textContent = String(counts.approved || 0);
+        wdCntRejected.textContent = String(counts.rejected || 0);
+        wdCntAll.textContent = String(
+          (counts.pending || 0) + (counts.approved || 0) + (counts.rejected || 0)
+        );
+
+        wdList.replaceChildren();
+        if (!withdrawals || withdrawals.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent =
+            activeWdFilter === 'pending'
+              ? 'Tidak ada pengajuan penarikan menunggu proses.'
+              : 'Belum ada data penarikan pada kategori ini.';
+          wdList.appendChild(empty);
+          return;
+        }
+
+        for (const w of withdrawals) {
+          const card = document.createElement('article');
+          card.className = 'req-card';
+
+          const head = document.createElement('div');
+          head.className = 'req-head';
+
+          const userWrap = document.createElement('div');
+          userWrap.className = 'req-user';
+          const avatar = makeUserAvatar(w.displayName || w.username, '#0f766e');
+          const userMeta = document.createElement('div');
+          userMeta.style.minWidth = '0';
+          const nameEl = document.createElement('p');
+          nameEl.className = 'req-name';
+          nameEl.textContent = w.displayName || 'Pengguna';
+          const subEl = document.createElement('p');
+          subEl.className = 'req-meta';
+          subEl.textContent = '@' + (w.username || 'user') + ' · ' + formatDateTimeId(w.createdAt);
+          userMeta.append(nameEl, subEl);
+          userWrap.append(avatar, userMeta);
+
+          const badgeRow = document.createElement('div');
+          badgeRow.className = 'badge-row';
+          const srcBadge = document.createElement('span');
+          srcBadge.className = 'badge badge-indigo';
+          srcBadge.textContent = w.source === 'coin' ? 'Tarik Koin' : 'Saldo Event';
+          const badge = document.createElement('span');
+          if (w.status === 'approved') {
+            badge.className = 'badge badge-approved';
+            badge.textContent = 'Sukses';
+          } else if (w.status === 'rejected') {
+            badge.className = 'badge badge-rejected';
+            badge.textContent = 'Ditolak';
+          } else {
+            badge.className = 'badge badge-pending';
+            badge.textContent = 'Menunggu';
+          }
+          badgeRow.append(srcBadge, badge);
+          head.append(userWrap, badgeRow);
+
+          const box = document.createElement('div');
+          box.className = 'req-box';
+          const leftBox = document.createElement('div');
+          const amtEl = document.createElement('p');
+          amtEl.className = 'req-coins';
+          amtEl.style.color = '#047857';
+          amtEl.textContent =
+            w.source === 'coin' && typeof w.coins === 'number'
+              ? formatRupiah(w.amount) + ' (' + Number(w.coins).toLocaleString('id-ID') + ' koin)'
+              : formatRupiah(w.amount);
+          const acctEl = document.createElement('p');
+          acctEl.className = 'req-price';
+          acctEl.textContent = (w.accountName || '-') + ' · ' + (w.accountNumber || '-');
+          leftBox.append(amtEl, acctEl);
+
+          const rightBox = document.createElement('div');
+          const methodEl = document.createElement('p');
+          methodEl.className = 'req-method';
+          methodEl.textContent = w.method || '-';
+          const idEl = document.createElement('p');
+          idEl.className = 'req-id';
+          idEl.textContent = 'ID: ' + (w.id || '');
+          rightBox.append(methodEl, idEl);
+          box.append(leftBox, rightBox);
+
+          card.append(head, box);
+
+          if (w.status === 'pending') {
+            const editToggle = document.createElement('button');
+            editToggle.type = 'button';
+            editToggle.className = 'btn btn-ghost btn-sm';
+            editToggle.style.alignSelf = 'flex-start';
+            editToggle.textContent = 'Edit Tujuan Bank / E-Wallet';
+
+            const editPanel = document.createElement('div');
+            editPanel.className = 'inline-panel hidden';
+
+            const grid = document.createElement('div');
+            grid.className = 'form-grid';
+
+            const fMethod = document.createElement('div');
+            fMethod.className = 'field';
+            fMethod.style.marginBottom = '0';
+            const lMethod = document.createElement('label');
+            lMethod.textContent = 'Metode';
+            const sMethod = document.createElement('select');
+            sMethod.className = 'select';
+            for (const m of WD_EDIT_METHODS) {
+              const opt = document.createElement('option');
+              opt.value = m;
+              opt.textContent = m;
+              if (m === w.method) opt.selected = true;
+              sMethod.appendChild(opt);
+            }
+            fMethod.append(lMethod, sMethod);
+
+            const fName = document.createElement('div');
+            fName.className = 'field';
+            fName.style.marginBottom = '0';
+            const lName = document.createElement('label');
+            lName.textContent = 'Nama Penerima';
+            const iName = document.createElement('input');
+            iName.type = 'text';
+            iName.className = 'input';
+            iName.maxLength = 60;
+            iName.value = w.accountName || '';
+            fName.append(lName, iName);
+
+            grid.append(fMethod, fName);
+
+            const fNum = document.createElement('div');
+            fNum.className = 'field';
+            fNum.style.marginBottom = '0';
+            const lNum = document.createElement('label');
+            lNum.textContent = 'Nomor Rekening / E-Wallet';
+            const iNum = document.createElement('input');
+            iNum.type = 'text';
+            iNum.className = 'input';
+            iNum.maxLength = 25;
+            iNum.value = w.accountNumber || '';
+            fNum.append(lNum, iNum);
+
+            const editActions = document.createElement('div');
+            editActions.className = 'row-actions';
+            const btnSaveEdit = document.createElement('button');
+            btnSaveEdit.type = 'button';
+            btnSaveEdit.className = 'btn btn-indigo btn-sm';
+            btnSaveEdit.textContent = 'Simpan Perubahan Tujuan';
+            const btnCancelEdit = document.createElement('button');
+            btnCancelEdit.type = 'button';
+            btnCancelEdit.className = 'btn btn-ghost btn-sm';
+            btnCancelEdit.textContent = 'Batal';
+            btnCancelEdit.addEventListener('click', function () {
+              editPanel.classList.add('hidden');
+            });
+            btnSaveEdit.addEventListener('click', function () {
+              saveWithdrawalPayout(w.id, {
+                method: sMethod.value,
+                accountName: iName.value.trim(),
+                accountNumber: iNum.value.trim(),
+              });
+            });
+            editActions.append(btnSaveEdit, btnCancelEdit);
+            editPanel.append(grid, fNum, editActions);
+
+            editToggle.addEventListener('click', function () {
+              editPanel.classList.toggle('hidden');
+            });
+
+            const noteInput = document.createElement('input');
+            noteInput.type = 'text';
+            noteInput.maxLength = 200;
+            noteInput.className = 'input';
+            noteInput.style.fontSize = '12.5px';
+            noteInput.placeholder = 'Catatan admin / alasan (opsional)';
+
+            const hintEl = document.createElement('p');
+            hintEl.className = 'hint';
+            hintEl.textContent =
+              w.source === 'coin'
+                ? 'Jika ditolak, koin penarikan otomatis dikembalikan ke akun pengguna.'
+                : 'Jika ditolak, saldo event otomatis dikembalikan ke akun pengguna.';
+
+            const actions = document.createElement('div');
+            actions.className = 'req-actions';
+
+            const btnReject = document.createElement('button');
+            btnReject.type = 'button';
+            btnReject.className = 'btn btn-danger-outline';
+            btnReject.textContent = 'Tolak';
+            btnReject.addEventListener('click', function () {
+              processWithdrawalDecision(w.id, 'reject', noteInput.value.trim());
+            });
+
+            const btnApprove = document.createElement('button');
+            btnApprove.type = 'button';
+            btnApprove.className = 'btn btn-emerald';
+            btnApprove.textContent = 'Sukseskan';
+            btnApprove.addEventListener('click', function () {
+              processWithdrawalDecision(w.id, 'approve', noteInput.value.trim());
+            });
+
+            actions.append(btnReject, btnApprove);
+            card.append(editToggle, editPanel, noteInput, hintEl, actions);
+          } else {
+            const rev = document.createElement('div');
+            rev.className = 'req-reviewed';
+            if (w.adminNote) {
+              const p1 = document.createElement('div');
+              p1.style.color = '#334155';
+              p1.textContent = 'Catatan admin: ' + w.adminNote;
+              rev.appendChild(p1);
+            }
+            if (w.status === 'rejected') {
+              const refundInfo = document.createElement('div');
+              refundInfo.style.color = '#be123c';
+              refundInfo.textContent =
+                w.source === 'coin'
+                  ? Number(w.coins || 0).toLocaleString('id-ID') + ' koin telah dikembalikan ke pengguna.'
+                  : 'Saldo ' + formatRupiah(w.amount) + ' telah dikembalikan ke pengguna.';
+              rev.appendChild(refundInfo);
+            }
+            if (w.reviewedBy && w.reviewedAt) {
+              const p2 = document.createElement('div');
+              p2.textContent = 'Diproses oleh @' + w.reviewedBy + ' · ' + formatDateTimeId(w.reviewedAt);
+              rev.appendChild(p2);
+            }
+            card.appendChild(rev);
+          }
+
+          wdList.appendChild(card);
+        }
+      }
+
+      async function loadWithdrawals() {
+        try {
+          const res = await fetch(
+            API_BASE + '/withdrawals?status=' + encodeURIComponent(activeWdFilter),
+            { credentials: 'include', headers: authHeaders() }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memuat pengajuan penarikan.');
+            return;
+          }
+          renderWithdrawals(data.withdrawals || [], data.counts || {});
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        }
+      }
+
+      async function saveWithdrawalPayout(withdrawalId, payload) {
+        if (busyAction) return;
+        busyAction = true;
+        clearAlerts();
+        try {
+          const res = await fetch(
+            API_BASE + '/withdrawals/' + encodeURIComponent(withdrawalId) + '/payout',
+            {
+              method: 'POST',
+              credentials: 'include',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify(payload),
+            }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memperbarui tujuan penarikan.');
+            return;
+          }
+          showBanner(consoleOk, 'Data bank / e-wallet pada penarikan berhasil diperbarui.');
+          await loadWithdrawals();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          busyAction = false;
+        }
+      }
+
+      async function processWithdrawalDecision(withdrawalId, decision, adminNote) {
+        if (busyAction) return;
+        busyAction = true;
+        clearAlerts();
+        try {
+          const res = await fetch(
+            API_BASE + '/withdrawals/' + encodeURIComponent(withdrawalId) + '/' + decision,
+            {
+              method: 'POST',
+              credentials: 'include',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ adminNote: adminNote }),
+            }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memproses penarikan.');
+            return;
+          }
+          showBanner(
+            consoleOk,
+            decision === 'approve'
+              ? 'Penarikan ditandai sukses.'
+              : 'Penarikan ditolak dan saldo/koin telah dikembalikan.'
+          );
+          await loadWithdrawals();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          busyAction = false;
+        }
+      }
+
+      /* 2. Pengaturan QRIS */
+      function renderQrisPreview() {
+        qrisPreviewSlot.replaceChildren();
+        const rawSrc = pendingImageDataUrl
+          ? pendingImageDataUrl
+          : removeImageQueued || !currentQris.imageUrl
+          ? null
+          : currentQris.imageUrl + '?v=' + (currentQris.updatedAt || Date.now());
+        const src = safeImageUrl(rawSrc);
+
+        if (src) {
+          const frame = document.createElement('div');
+          frame.className = 'qris-frame';
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = 'Pratinjau QRIS';
+          frame.appendChild(img);
+          qrisPreviewSlot.appendChild(frame);
+          btnPickQris.textContent = 'Ganti Gambar QRIS';
+          btnRemoveQris.classList.remove('hidden');
+        } else {
+          const ph = document.createElement('div');
+          ph.className = 'qris-placeholder';
+          ph.textContent = 'Belum ada gambar QRIS yang dipasang';
+          qrisPreviewSlot.appendChild(ph);
+          btnPickQris.textContent = 'Unggah Gambar QRIS';
+          btnRemoveQris.classList.add('hidden');
+        }
+      }
+
+      async function loadQris() {
+        try {
+          const res = await fetch(API_BASE + '/qris', {
+            credentials: 'include',
+            headers: authHeaders(),
+          });
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok || !data.qrisSettings) {
+            showBanner(consoleError, data.error || 'Gagal memuat pengaturan QRIS.');
+            return;
+          }
+          currentQris = data.qrisSettings;
+          qrisMerchant.value = currentQris.merchantName || '';
+          qrisInstructions.value = currentQris.instructions || '';
+          pendingImageDataUrl = null;
+          removeImageQueued = false;
+          qrisFileInput.value = '';
+          renderQrisPreview();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        }
+      }
+
+      /* 3. Pengaturan Centang Biru */
+      async function loadVerifiedUsers() {
+        try {
+          const q = usrSearch.value.trim();
+          const params = new URLSearchParams({ filter: activeUsrFilter });
+          if (q) params.set('q', q);
+          const res = await fetch(API_BASE + '/users?' + params.toString(), {
+            credentials: 'include',
+            headers: authHeaders(),
+          });
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memuat daftar akun.');
+            return;
+          }
+          renderVerifiedUsers(data.users || [], data.counts || {});
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        }
+      }
+
+      function renderVerifiedUsers(users, counts) {
+        const total = Number(counts.total || 0);
+        const verified = Number(counts.verified || 0);
+        const unverified = Number(counts.unverified || 0);
+        const liveApprovedCount = Number(counts.liveApproved || 0);
+        usrStatTotal.textContent = String(total);
+        usrStatVerified.textContent = String(verified);
+        usrStatLive.textContent = String(liveApprovedCount);
+        usrCntAll.textContent = String(total);
+        usrCntVerified.textContent = String(verified);
+        usrCntUnverified.textContent = String(unverified);
+        usrCntLive.textContent = String(liveApprovedCount);
+
+        usrList.replaceChildren();
+        if (!users.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = 'Tidak ada akun pengguna yang cocok.';
+          usrList.appendChild(empty);
+          return;
+        }
+
+        for (const u of users) {
+          const followers = Number(u.followersCount || 0);
+          const card = document.createElement('article');
+          card.className = 'req-card';
+
+          const head = document.createElement('div');
+          head.className = 'req-head';
+          const userWrap = document.createElement('div');
+          userWrap.className = 'req-user';
+          userWrap.appendChild(makeUserAvatar(u.displayName || u.username, u.avatarColor));
+          const meta = document.createElement('div');
+          meta.style.minWidth = '0';
+          const nameEl = document.createElement('p');
+          nameEl.className = 'req-name';
+          nameEl.textContent = u.displayName || 'Pengguna';
+          const subEl = document.createElement('p');
+          subEl.className = 'req-meta';
+          subEl.textContent = '@' + (u.username || 'user') + ' · ' + followers.toLocaleString('id-ID') + ' pengikut';
+          meta.append(nameEl, subEl);
+          userWrap.appendChild(meta);
+
+          const badgeRow = document.createElement('div');
+          badgeRow.className = 'badge-row';
+
+          const badge = document.createElement('span');
+          badge.className = u.isVerified ? 'badge badge-verified' : 'badge badge-regular';
+          badge.textContent = u.isVerified ? 'Centang Biru' : 'Biasa';
+          badgeRow.appendChild(badge);
+
+          const liveBadge = document.createElement('span');
+          if (u.isOwner) {
+            liveBadge.className = 'badge badge-approved';
+            liveBadge.textContent = 'LIVE Pemilik';
+          } else if (u.liveApproved) {
+            liveBadge.className = 'badge badge-approved';
+            liveBadge.textContent = 'LIVE Disetujui Admin';
+          } else if (followers >= 100) {
+            liveBadge.className = 'badge badge-indigo';
+            liveBadge.textContent = 'LIVE 100+ Pengikut';
+          } else {
+            liveBadge.className = 'badge badge-pending';
+            liveBadge.textContent = 'LIVE Terkunci';
+          }
+          badgeRow.appendChild(liveBadge);
+
+          head.append(userWrap, badgeRow);
+
+          const actions = document.createElement('div');
+          actions.className = 'req-actions';
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = u.isVerified ? 'btn btn-danger-outline' : 'btn btn-sky';
+          toggleBtn.textContent = u.isVerified ? 'Hapus Centang Biru' : 'Berikan Centang Biru';
+          toggleBtn.addEventListener('click', function () {
+            toggleUserVerify(u.id, !u.isVerified, u.username || 'user');
+          });
+
+          const liveBtn = document.createElement('button');
+          liveBtn.type = 'button';
+          if (u.isOwner) {
+            liveBtn.className = 'btn btn-ghost';
+            liveBtn.textContent = 'Selalu Bisa LIVE';
+            liveBtn.disabled = true;
+          } else if (u.liveApproved) {
+            liveBtn.className = 'btn btn-danger-outline';
+            liveBtn.textContent = 'Cabut Izin LIVE';
+            liveBtn.addEventListener('click', function () {
+              toggleUserLiveAccess(u.id, false, u.username || 'user');
+            });
+          } else {
+            liveBtn.className = 'btn btn-emerald';
+            liveBtn.textContent = 'Setujui LIVE';
+            liveBtn.addEventListener('click', function () {
+              toggleUserLiveAccess(u.id, true, u.username || 'user');
+            });
+          }
+
+          actions.append(toggleBtn, liveBtn);
+
+          // Undangan Monetisasi Panel
+          const m = u.monetization || {};
+          const monPanel = document.createElement('div');
+          monPanel.className = 'inline-panel';
+          const monLabel = document.createElement('div');
+          monLabel.style.fontSize = '11.5px';
+          monLabel.style.fontWeight = '700';
+          monLabel.style.color = '#475569';
+          monLabel.style.textTransform = 'uppercase';
+          monLabel.style.letterSpacing = '0.04em';
+          monLabel.textContent = 'Undangan Fitur Monetisasi';
+          const monRow = document.createElement('div');
+          monRow.className = 'row-actions';
+          const monItems = [
+            { key: 'video', label: 'Video' },
+            { key: 'ads', label: 'Iklan' },
+            { key: 'subscription', label: 'Langganan' },
+            { key: 'live', label: 'LIVE' },
+            { key: 'allContent', label: 'Semua Konten' },
+          ];
+          for (const item of monItems) {
+            const isActive = Boolean(m[item.key]);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = isActive ? 'btn btn-emerald btn-sm' : 'btn btn-ghost btn-sm';
+            btn.textContent = (isActive ? 'Aktif: ' : 'Undang: ') + item.label;
+            btn.addEventListener('click', function () {
+              toggleUserMonetization(u.id, item.key, !isActive, item.label, u.username || 'user');
+            });
+            monRow.appendChild(btn);
+          }
+          monPanel.append(monLabel, monRow);
+
+          card.append(head, actions, monPanel);
+          usrList.appendChild(card);
+        }
+      }
+
+      async function toggleUserMonetization(userId, key, nextVal, label, username) {
+        if (busyAction) return;
+        busyAction = true;
+        clearAlerts();
+        try {
+          const payload = {};
+          payload[key] = nextVal;
+          const res = await fetch(
+            API_BASE + '/users/' + encodeURIComponent(userId) + '/monetization',
+            {
+              method: 'POST',
+              credentials: 'include',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify(payload),
+            }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memperbarui izin monetisasi.');
+            return;
+          }
+          showBanner(
+            consoleOk,
+            (nextVal ? 'Fitur monetisasi ' : 'Undangan monetisasi ') +
+              label +
+              (nextVal ? ' diaktifkan' : ' dicabut') +
+              ' untuk @' +
+              username +
+              '.'
+          );
+          await loadVerifiedUsers();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          busyAction = false;
+        }
+      }
+
+      async function toggleUserVerify(userId, nextVerified, username) {
+        if (busyAction) return;
+        busyAction = true;
+        clearAlerts();
+        try {
+          const res = await fetch(
+            API_BASE + '/users/' + encodeURIComponent(userId) + '/verify',
+            {
+              method: 'POST',
+              credentials: 'include',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ isVerified: nextVerified }),
+            }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memperbarui centang biru.');
+            return;
+          }
+          showBanner(
+            consoleOk,
+            nextVerified
+              ? 'Akun @' + username + ' sekarang memiliki centang biru.'
+              : 'Centang biru pada akun @' + username + ' telah dihapus.'
+          );
+          await loadVerifiedUsers();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          busyAction = false;
+        }
+      }
+
+      async function toggleUserLiveAccess(userId, nextApproved, username) {
+        if (busyAction) return;
+        busyAction = true;
+        clearAlerts();
+        try {
+          const res = await fetch(
+            API_BASE + '/users/' + encodeURIComponent(userId) + '/live-access',
+            {
+              method: 'POST',
+              credentials: 'include',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ liveApproved: nextApproved }),
+            }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memperbarui izin LIVE.');
+            return;
+          }
+          showBanner(
+            consoleOk,
+            nextApproved
+              ? 'Akun @' + username + ' sekarang diizinkan melakukan siaran LIVE.'
+              : 'Persetujuan LIVE khusus untuk @' + username + ' telah dicabut.'
+          );
+          await loadVerifiedUsers();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          busyAction = false;
+        }
+      }
+
+      /* 4. Edit Bank / E-Wallet User */
+      async function loadPayoutUsers() {
+        try {
+          const q = paySearch.value.trim();
+          const params = new URLSearchParams({ filter: activePayFilter });
+          if (q) params.set('q', q);
+          const res = await fetch(API_BASE + '/users?' + params.toString(), {
+            credentials: 'include',
+            headers: authHeaders(),
+          });
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memuat data rekening/e-wallet.');
+            return;
+          }
+          renderPayoutUsers(data.users || [], data.counts || {});
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        }
+      }
+
+      function renderPayoutUsers(users, counts) {
+        const total = Number(counts.total || 0);
+        const withPayout = Number(counts.withPayout || 0);
+        const emptyCount = Math.max(0, total - withPayout);
+        payStatTotal.textContent = String(total);
+        payStatSaved.textContent = String(withPayout);
+        payStatEmpty.textContent = String(emptyCount);
+        payCntAll.textContent = String(total);
+        payCntSaved.textContent = String(withPayout);
+
+        payList.replaceChildren();
+        if (!users.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = 'Tidak ada akun pengguna yang cocok.';
+          payList.appendChild(empty);
+          return;
+        }
+
+        for (const u of users) {
+          const pa = u.payoutAccount || null;
+          const card = document.createElement('article');
+          card.className = 'req-card';
+
+          const head = document.createElement('div');
+          head.className = 'req-head';
+          const userWrap = document.createElement('div');
+          userWrap.className = 'req-user';
+          userWrap.appendChild(makeUserAvatar(u.displayName || u.username, u.avatarColor));
+          const meta = document.createElement('div');
+          meta.style.minWidth = '0';
+          const nameEl = document.createElement('p');
+          nameEl.className = 'req-name';
+          nameEl.textContent = u.displayName || 'Pengguna';
+          const subEl = document.createElement('p');
+          subEl.className = 'req-meta';
+          subEl.textContent =
+            '@' + (u.username || 'user') +
+            ' · ' + Number(u.coinBalance || 0).toLocaleString('id-ID') + ' koin' +
+            ' · ' + formatRupiah(u.eventSaldo || 0);
+          meta.append(nameEl, subEl);
+          userWrap.appendChild(meta);
+
+          const badge = document.createElement('span');
+          badge.className = pa ? 'badge badge-indigo' : 'badge badge-regular';
+          badge.textContent = pa
+            ? (pa.method === 'Transfer Bank' && pa.bankName ? pa.bankName : pa.method)
+            : 'Belum Diatur';
+          head.append(userWrap, badge);
+
+          const infoBox = document.createElement('div');
+          infoBox.className = 'req-note-box';
+          infoBox.textContent = 'Data tersimpan: ' + formatPayoutLabel(pa);
+
+          const btnToggle = document.createElement('button');
+          btnToggle.type = 'button';
+          btnToggle.className = 'btn btn-indigo btn-sm';
+          btnToggle.style.alignSelf = 'flex-start';
+          btnToggle.textContent = pa ? 'Edit Bank / E-Wallet' : 'Tambah Bank / E-Wallet';
+
+          const editor = document.createElement('div');
+          editor.className = 'inline-panel hidden';
+
+          const grid = document.createElement('div');
+          grid.className = 'form-grid';
+
+          const fMethod = document.createElement('div');
+          fMethod.className = 'field';
+          fMethod.style.marginBottom = '0';
+          const lMethod = document.createElement('label');
+          lMethod.textContent = 'Metode';
+          const sMethod = document.createElement('select');
+          sMethod.className = 'select';
+          for (const m of PAYOUT_METHODS) {
+            const opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = m;
+            if (pa && pa.method === m) opt.selected = true;
+            sMethod.appendChild(opt);
+          }
+          fMethod.append(lMethod, sMethod);
+
+          const fBank = document.createElement('div');
+          fBank.className = 'field' + ((pa && pa.method === 'Transfer Bank') ? '' : ' hidden');
+          fBank.style.marginBottom = '0';
+          const lBank = document.createElement('label');
+          lBank.textContent = 'Nama Bank';
+          const iBank = document.createElement('input');
+          iBank.type = 'text';
+          iBank.className = 'input';
+          iBank.maxLength = 40;
+          iBank.placeholder = 'BCA, BRI, Mandiri, BNI...';
+          iBank.value = (pa && pa.bankName) || '';
+          fBank.append(lBank, iBank);
+
+          sMethod.addEventListener('change', function () {
+            fBank.classList.toggle('hidden', sMethod.value !== 'Transfer Bank');
+          });
+
+          grid.append(fMethod, fBank);
+
+          const grid2 = document.createElement('div');
+          grid2.className = 'form-grid';
+
+          const fName = document.createElement('div');
+          fName.className = 'field';
+          fName.style.marginBottom = '0';
+          const lName = document.createElement('label');
+          lName.textContent = 'Nama Pemilik Rekening / E-Wallet';
+          const iName = document.createElement('input');
+          iName.type = 'text';
+          iName.className = 'input';
+          iName.maxLength = 60;
+          iName.placeholder = 'Sesuai nama akun tujuan';
+          iName.value = (pa && pa.accountName) || '';
+          fName.append(lName, iName);
+
+          const fNum = document.createElement('div');
+          fNum.className = 'field';
+          fNum.style.marginBottom = '0';
+          const lNum = document.createElement('label');
+          lNum.textContent = 'Nomor Rekening / E-Wallet';
+          const iNum = document.createElement('input');
+          iNum.type = 'text';
+          iNum.className = 'input';
+          iNum.maxLength = 25;
+          iNum.placeholder = '0812xxxxxxxx / nomor rekening';
+          iNum.value = (pa && pa.accountNumber) || '';
+          fNum.append(lNum, iNum);
+
+          grid2.append(fName, fNum);
+
+          const syncLabel = document.createElement('label');
+          syncLabel.className = 'checkbox-row';
+          const syncCheck = document.createElement('input');
+          syncCheck.type = 'checkbox';
+          const syncText = document.createElement('span');
+          syncText.textContent = 'Terapkan juga ke pengajuan penarikan user yang masih menunggu';
+          syncLabel.append(syncCheck, syncText);
+
+          const actions = document.createElement('div');
+          actions.className = 'row-actions';
+          const btnSave = document.createElement('button');
+          btnSave.type = 'button';
+          btnSave.className = 'btn btn-indigo btn-sm';
+          btnSave.textContent = 'Simpan Data';
+          btnSave.addEventListener('click', function () {
+            saveUserPayout(u.id, {
+              method: sMethod.value,
+              bankName: iBank.value.trim(),
+              accountName: iName.value.trim(),
+              accountNumber: iNum.value.trim(),
+              syncPending: syncCheck.checked,
+            }, u.username || 'user');
+          });
+          actions.appendChild(btnSave);
+
+          if (pa) {
+            let confirmClear = false;
+            const btnClear = document.createElement('button');
+            btnClear.type = 'button';
+            btnClear.className = 'btn btn-danger-outline btn-sm';
+            btnClear.textContent = 'Hapus Data';
+            btnClear.addEventListener('click', function () {
+              if (!confirmClear) {
+                confirmClear = true;
+                btnClear.textContent = 'Klik Lagi untuk Hapus';
+                return;
+              }
+              saveUserPayout(u.id, { clear: true }, u.username || 'user');
+            });
+            actions.appendChild(btnClear);
+          }
+
+          const btnCancel = document.createElement('button');
+          btnCancel.type = 'button';
+          btnCancel.className = 'btn btn-ghost btn-sm';
+          btnCancel.textContent = 'Tutup';
+          btnCancel.addEventListener('click', function () {
+            editor.classList.add('hidden');
+          });
+          actions.appendChild(btnCancel);
+
+          editor.append(grid, grid2, syncLabel, actions);
+          btnToggle.addEventListener('click', function () {
+            editor.classList.toggle('hidden');
+          });
+
+          card.append(head, infoBox, btnToggle, editor);
+          payList.appendChild(card);
+        }
+      }
+
+      async function saveUserPayout(userId, payload, username) {
+        if (busyAction) return;
+        busyAction = true;
+        clearAlerts();
+        try {
+          const res = await fetch(
+            API_BASE + '/users/' + encodeURIComponent(userId) + '/payout',
+            {
+              method: 'POST',
+              credentials: 'include',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify(payload),
+            }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal menyimpan data bank/e-wallet.');
+            return;
+          }
+          if (payload.clear) {
+            showBanner(consoleOk, 'Data bank/e-wallet milik @' + username + ' berhasil dihapus.');
+          } else {
+            const extra = data.syncedWithdrawals > 0
+              ? ' (' + data.syncedWithdrawals + ' penarikan menunggu ikut diperbarui.)'
+              : '';
+            showBanner(consoleOk, 'Data bank/e-wallet milik @' + username + ' berhasil disimpan.' + extra);
+          }
+          await loadPayoutUsers();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          busyAction = false;
+        }
+      }
+
+      /* 5. Peringatan / Blokir Akun User */
+      async function loadModerationUsers() {
+        try {
+          const q = modSearch.value.trim();
+          const params = new URLSearchParams({ filter: activeModFilter });
+          if (q) params.set('q', q);
+          const res = await fetch(API_BASE + '/users?' + params.toString(), {
+            credentials: 'include',
+            headers: authHeaders(),
+          });
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memuat daftar moderasi akun.');
+            return;
+          }
+          renderModerationUsers(data.users || [], data.counts || {});
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        }
+      }
+
+      function renderModerationUsers(users, counts) {
+        const total = Number(counts.total || 0);
+        const warned = Number(counts.warned || 0);
+        const blocked = Number(counts.blocked || 0);
+        const activeCount = Math.max(0, total - blocked);
+        modStatTotal.textContent = String(total);
+        modStatWarned.textContent = String(warned);
+        modStatBlocked.textContent = String(blocked);
+        modCntAll.textContent = String(total);
+        modCntActive.textContent = String(activeCount);
+        modCntWarned.textContent = String(warned);
+        modCntBlocked.textContent = String(blocked);
+
+        modList.replaceChildren();
+        if (!users.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = 'Tidak ada akun pengguna pada filter ini.';
+          modList.appendChild(empty);
+          return;
+        }
+
+        for (const u of users) {
+          const card = document.createElement('article');
+          card.className = 'req-card' + (u.isBlocked ? ' blocked-card' : '');
+
+          const head = document.createElement('div');
+          head.className = 'req-head';
+          const userWrap = document.createElement('div');
+          userWrap.className = 'req-user';
+          userWrap.appendChild(makeUserAvatar(u.displayName || u.username, u.avatarColor));
+          const meta = document.createElement('div');
+          meta.style.minWidth = '0';
+          const nameEl = document.createElement('p');
+          nameEl.className = 'req-name';
+          nameEl.textContent = u.displayName || 'Pengguna';
+          const subEl = document.createElement('p');
+          subEl.className = 'req-meta';
+          subEl.textContent =
+            '@' + (u.username || 'user') +
+            ' · Total peringatan: ' + Number(u.warningCount || 0);
+          meta.append(nameEl, subEl);
+          userWrap.appendChild(meta);
+
+          const badgeRow = document.createElement('div');
+          badgeRow.className = 'badge-row';
+          if (u.isOwner) {
+            const ownerBadge = document.createElement('span');
+            ownerBadge.className = 'badge badge-indigo';
+            ownerBadge.textContent = 'Pemilik';
+            badgeRow.appendChild(ownerBadge);
+          }
+          if (u.warningMessage || (u.warningCount || 0) > 0) {
+            const warnBadge = document.createElement('span');
+            warnBadge.className = 'badge badge-pending';
+            warnBadge.textContent = u.warningMessage
+              ? 'Peringatan Aktif (' + (u.warningCount || 1) + ')'
+              : 'Riwayat Peringatan (' + (u.warningCount || 0) + ')';
+            badgeRow.appendChild(warnBadge);
+          }
+          const statusBadge = document.createElement('span');
+          statusBadge.className = u.isBlocked ? 'badge badge-rejected' : 'badge badge-approved';
+          statusBadge.textContent = u.isBlocked ? 'Diblokir' : 'Aktif';
+          badgeRow.appendChild(statusBadge);
+          head.append(userWrap, badgeRow);
+
+          card.appendChild(head);
+
+          if (u.warningMessage) {
+            const warnBox = document.createElement('div');
+            warnBox.className = 'req-note-box warn';
+            warnBox.textContent =
+              'Peringatan aktif: ' + u.warningMessage +
+              (u.warnedAt ? ' (' + formatDateTimeId(u.warnedAt) + ')' : '');
+            card.appendChild(warnBox);
+          }
+
+          if (u.isBlocked) {
+            const blockBox = document.createElement('div');
+            blockBox.className = 'req-note-box danger';
+            blockBox.textContent =
+              'Alasan blokir: ' + (u.blockedReason || 'Pelanggaran kebijakan komunitas.') +
+              (u.blockedAt ? ' (' + formatDateTimeId(u.blockedAt) + ')' : '');
+            card.appendChild(blockBox);
+          }
+
+          const btnRow = document.createElement('div');
+          btnRow.className = 'row-actions';
+
+          const btnOpenWarn = document.createElement('button');
+          btnOpenWarn.type = 'button';
+          btnOpenWarn.className = 'btn btn-amber-outline btn-sm';
+          btnOpenWarn.textContent = 'Kirim Peringatan';
+          btnRow.appendChild(btnOpenWarn);
+
+          if (u.warningMessage) {
+            const btnClearWarn = document.createElement('button');
+            btnClearWarn.type = 'button';
+            btnClearWarn.className = 'btn btn-ghost btn-sm';
+            btnClearWarn.textContent = 'Hapus Peringatan Aktif';
+            btnClearWarn.addEventListener('click', function () {
+              sendUserWarning(u.id, { clear: true }, u.username || 'user');
+            });
+            btnRow.appendChild(btnClearWarn);
+          }
+
+          const btnOpenBlock = document.createElement('button');
+          btnOpenBlock.type = 'button';
+          if (u.isBlocked) {
+            btnOpenBlock.className = 'btn btn-emerald btn-sm';
+            btnOpenBlock.textContent = 'Buka Blokir Akun';
+            btnOpenBlock.addEventListener('click', function () {
+              setUserBlocked(u.id, false, '', u.username || 'user');
+            });
+          } else {
+            btnOpenBlock.className = 'btn btn-danger-outline btn-sm';
+            btnOpenBlock.textContent = 'Blokir Akun';
+            if (u.isOwner) {
+              btnOpenBlock.disabled = true;
+              btnOpenBlock.title = 'Akun pemilik tidak dapat diblokir';
+            }
+          }
+          btnRow.appendChild(btnOpenBlock);
+
+          // Inline warning panel
+          const warnPanel = document.createElement('div');
+          warnPanel.className = 'inline-panel hidden';
+          const warnInput = document.createElement('textarea');
+          warnInput.className = 'textarea';
+          warnInput.maxLength = 300;
+          warnInput.placeholder = 'Tulis pesan peringatan yang akan muncul di layar pengguna (min. 5 karakter)...';
+          const warnActions = document.createElement('div');
+          warnActions.className = 'row-actions';
+          const btnSendWarn = document.createElement('button');
+          btnSendWarn.type = 'button';
+          btnSendWarn.className = 'btn btn-amber btn-sm';
+          btnSendWarn.textContent = 'Kirim Sekarang';
+          btnSendWarn.addEventListener('click', function () {
+            sendUserWarning(u.id, { message: warnInput.value.trim() }, u.username || 'user');
+          });
+          const btnCancelWarn = document.createElement('button');
+          btnCancelWarn.type = 'button';
+          btnCancelWarn.className = 'btn btn-ghost btn-sm';
+          btnCancelWarn.textContent = 'Batal';
+          btnCancelWarn.addEventListener('click', function () {
+            warnPanel.classList.add('hidden');
+          });
+          warnActions.append(btnSendWarn, btnCancelWarn);
+          warnPanel.append(warnInput, warnActions);
+
+          // Inline block panel
+          const blockPanel = document.createElement('div');
+          blockPanel.className = 'inline-panel hidden';
+          const blockReason = document.createElement('input');
+          blockReason.type = 'text';
+          blockReason.className = 'input';
+          blockReason.maxLength = 240;
+          blockReason.placeholder = 'Alasan blokir (opsional, ditampilkan ke pengguna)';
+          const blockHint = document.createElement('p');
+          blockHint.className = 'hint';
+          blockHint.textContent = 'Pengguna akan langsung dikeluarkan dari sesi aktif dan tidak bisa login sampai blokir dibuka.';
+          const blockActions = document.createElement('div');
+          blockActions.className = 'row-actions';
+          const btnConfirmBlock = document.createElement('button');
+          btnConfirmBlock.type = 'button';
+          btnConfirmBlock.className = 'btn btn-primary btn-sm';
+          btnConfirmBlock.textContent = 'Konfirmasi Blokir Akun';
+          btnConfirmBlock.addEventListener('click', function () {
+            setUserBlocked(u.id, true, blockReason.value.trim(), u.username || 'user');
+          });
+          const btnCancelBlock = document.createElement('button');
+          btnCancelBlock.type = 'button';
+          btnCancelBlock.className = 'btn btn-ghost btn-sm';
+          btnCancelBlock.textContent = 'Batal';
+          btnCancelBlock.addEventListener('click', function () {
+            blockPanel.classList.add('hidden');
+          });
+          blockActions.append(btnConfirmBlock, btnCancelBlock);
+          blockPanel.append(blockReason, blockHint, blockActions);
+
+          btnOpenWarn.addEventListener('click', function () {
+            blockPanel.classList.add('hidden');
+            warnPanel.classList.toggle('hidden');
+          });
+          if (!u.isBlocked && !u.isOwner) {
+            btnOpenBlock.addEventListener('click', function () {
+              warnPanel.classList.add('hidden');
+              blockPanel.classList.toggle('hidden');
+            });
+          }
+
+          card.append(btnRow, warnPanel, blockPanel);
+          modList.appendChild(card);
+        }
+      }
+
+      async function sendUserWarning(userId, payload, username) {
+        if (busyAction) return;
+        busyAction = true;
+        clearAlerts();
+        try {
+          const res = await fetch(
+            API_BASE + '/users/' + encodeURIComponent(userId) + '/warn',
+            {
+              method: 'POST',
+              credentials: 'include',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify(payload),
+            }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal mengirim peringatan.');
+            return;
+          }
+          showBanner(
+            consoleOk,
+            payload.clear
+              ? 'Peringatan aktif untuk @' + username + ' telah dihapus.'
+              : 'Peringatan berhasil dikirim ke @' + username + '.'
+          );
+          await loadModerationUsers();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          busyAction = false;
+        }
+      }
+
+      async function setUserBlocked(userId, isBlocked, reason, username) {
+        if (busyAction) return;
+        busyAction = true;
+        clearAlerts();
+        try {
+          const res = await fetch(
+            API_BASE + '/users/' + encodeURIComponent(userId) + '/block',
+            {
+              method: 'POST',
+              credentials: 'include',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ isBlocked: isBlocked, reason: reason }),
+            }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal mengubah status blokir.');
+            return;
+          }
+          showBanner(
+            consoleOk,
+            isBlocked
+              ? 'Akun @' + username + ' berhasil diblokir dan sesi aktifnya telah diputus.'
+              : 'Blokir akun @' + username + ' berhasil dibuka.'
+          );
+          await loadModerationUsers();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          busyAction = false;
+        }
+      }
+
+      /* Events */
+      loginPin.addEventListener('input', function () {
+        loginPin.value = loginPin.value.replace(/\D+/g, '').slice(0, 12);
+      });
+
+      loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        showBanner(loginError, '');
+        const pin = loginPin.value.trim();
+        if (!pin) {
+          showBanner(loginError, 'Masukkan PIN terlebih dahulu.');
+          return;
+        }
+        loginSubmit.disabled = true;
+        loginSubmit.textContent = 'Memeriksa PIN...';
+        try {
+          const res = await fetch(API_BASE + '/pin-login', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: JSON.stringify({ pin: pin }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.token) {
+            loginPin.value = '';
+            loginPin.focus();
+            showBanner(loginError, data.error || 'PIN salah.');
+            return;
+          }
+          authToken = data.token;
+          loginPin.value = '';
+          showConsole(data.user);
+        } catch (_err) {
+          showBanner(loginError, 'Gagal terhubung ke server.');
+        } finally {
+          loginSubmit.disabled = false;
+          loginSubmit.textContent = 'Masuk';
+        }
+      });
+
+      async function handleLogout() {
+        authToken = null;
+        await fetch(API_BASE + '/logout', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        }).catch(function () {});
+        showLogin('');
+      }
+
+      btnLogout.addEventListener('click', handleLogout);
+      if (btnLogoutMobile) {
+        btnLogoutMobile.addEventListener('click', handleLogout);
+      }
+
+      btnRefresh.addEventListener('click', function () {
+        clearAlerts();
+        if (activeSection === 'finance') {
+          void loadRequests();
+          void loadWithdrawals();
+        } else if (activeSection === 'qris') {
+          void loadQris();
+        } else if (activeSection === 'verified') {
+          void loadVerifiedUsers();
+        } else if (activeSection === 'payout') {
+          void loadPayoutUsers();
+        } else if (activeSection === 'moderation') {
+          void loadModerationUsers();
+        } else if (activeSection === 'botlive') {
+          void loadBotLiveSlots();
+        }
+      });
+
+      /* 6. Akun Bot Live Lock (18 Slot) */
+      const MAX_BOT_IMAGE_BYTES = 3 * 1024 * 1024;
+      const MAX_BOT_VIDEO_BYTES = 35 * 1024 * 1024;
+      const ALLOWED_VIDEO_MIME = new Set(['video/mp4', 'video/webm', 'video/quicktime']);
+      let botliveSlotsCache = [];
+      let activeBotFilter = 'all';
+      let botSearchQuery = '';
+      const expandedBotSlots = new Set();
+
+      function hasSafeBotVideo(slot) {
+        return (
+          typeof slot.videoUrl === 'string' &&
+          (slot.videoUrl.startsWith('/uploads/') ||
+            slot.videoUrl.startsWith('https://') ||
+            slot.videoUrl.startsWith('http://'))
+        );
+      }
+
+      function updateBotStats(slots) {
+        const total = slots.length;
+        const activeCount = slots.filter(function (s) { return Boolean(s.active); }).length;
+        const inactiveCount = total - activeCount;
+        const videoCount = slots.filter(hasSafeBotVideo).length;
+        if (botStatTotal) botStatTotal.textContent = String(total);
+        if (botStatActive) botStatActive.textContent = String(activeCount);
+        if (botStatVideo) botStatVideo.textContent = String(videoCount);
+        if (botCntAll) botCntAll.textContent = String(total);
+        if (botCntActive) botCntActive.textContent = String(activeCount);
+        if (botCntInactive) botCntInactive.textContent = String(inactiveCount);
+        if (botCntVideo) botCntVideo.textContent = String(videoCount);
+      }
+
+      function getFilteredBotSlots() {
+        const q = botSearchQuery.trim().toLowerCase();
+        return botliveSlotsCache.filter(function (s) {
+          if (activeBotFilter === 'active' && !s.active) return false;
+          if (activeBotFilter === 'inactive' && s.active) return false;
+          if (activeBotFilter === 'with-video' && !hasSafeBotVideo(s)) return false;
+          if (!q) return true;
+          const haystack = [
+            String(s.slot),
+            '#' + String(s.slot),
+            'bot ' + String(s.slot),
+            'bot #' + String(s.slot),
+            String(s.displayName || ''),
+            String(s.username || ''),
+            String(s.title || ''),
+          ].join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () {
+            if (typeof reader.result === 'string') resolve(reader.result);
+            else reject(new Error('invalid'));
+          };
+          reader.onerror = function () { reject(new Error('read_error')); };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function loadBotLiveSlots() {
+        try {
+          const res = await fetch(API_BASE + '/bot-live', {
+            credentials: 'include',
+            headers: authHeaders(),
+          });
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal memuat daftar akun bot Live Lock.');
+            return;
+          }
+          botliveSlotsCache = Array.isArray(data.slots) ? data.slots : [];
+          updateBotStats(botliveSlotsCache);
+          renderBotLiveSlots(getFilteredBotSlots());
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        }
+      }
+
+      function renderBotLiveSlots(slots) {
+        botliveList.replaceChildren();
+        if (!slots.length) {
+          const empty = document.createElement('div');
+          empty.className = 'bot-empty-state';
+          empty.textContent = 'Tidak ada akun bot yang cocok dengan filter atau pencarian saat ini.';
+          botliveList.appendChild(empty);
+          return;
+        }
+        for (const s of slots) {
+          let pendingAvatarDataUrl = null;
+          let removeAvatarFlag = false;
+          let pendingCoverDataUrl = null;
+          let isExpanded = expandedBotSlots.has(s.slot);
+
+          const card = document.createElement('article');
+          card.className = 'req-card';
+
+          // Compact Summary Header
+          const head = document.createElement('div');
+          head.className = 'bot-card-summary';
+
+          const userWrap = document.createElement('div');
+          userWrap.className = 'req-user';
+          const avatarPreviewSlot = document.createElement('div');
+          function drawAvatarPreview() {
+            avatarPreviewSlot.replaceChildren();
+            const src = pendingAvatarDataUrl
+              ? safeImageUrl(pendingAvatarDataUrl)
+              : removeAvatarFlag
+              ? null
+              : safeImageUrl(s.avatarUrl);
+            if (src) {
+              const img = document.createElement('img');
+              img.className = 'bot-avatar-preview';
+              img.src = src;
+              img.alt = s.displayName || 'Bot';
+              avatarPreviewSlot.appendChild(img);
+            } else {
+              const av = makeUserAvatar(s.displayName || 'B', s.avatarColor);
+              av.style.width = '52px';
+              av.style.height = '52px';
+              av.style.fontSize = '18px';
+              avatarPreviewSlot.appendChild(av);
+            }
+          }
+          drawAvatarPreview();
+
+          const meta = document.createElement('div');
+          meta.style.minWidth = '0';
+          const slotPill = document.createElement('span');
+          slotPill.className = 'bot-slot-pill';
+          slotPill.textContent = 'Slot Bot #' + s.slot;
+          const nameHead = document.createElement('p');
+          nameHead.className = 'req-name';
+          nameHead.style.marginTop = '2px';
+          nameHead.textContent = s.displayName || 'Akun Bot';
+          const minVal = typeof s.viewersMin === 'number' ? s.viewersMin : 380;
+          const maxVal = typeof s.viewersMax === 'number' ? s.viewersMax : 570;
+          const subHead = document.createElement('p');
+          subHead.className = 'req-meta';
+          subHead.textContent = '@' + (s.username || 'bot') + ' · ' + s.lockPriceCoins + ' koin · ' + minVal + '–' + maxVal + ' penonton';
+          const titlePreview = document.createElement('p');
+          titlePreview.className = 'bot-title-preview';
+          titlePreview.textContent = s.title || '';
+          meta.append(slotPill, nameHead, subHead, titlePreview);
+          userWrap.append(avatarPreviewSlot, meta);
+
+          const rightCol = document.createElement('div');
+          rightCol.className = 'bot-card-actions';
+
+          const badgesWrap = document.createElement('div');
+          badgesWrap.className = 'bot-badges';
+          const statusBadge = document.createElement('span');
+          statusBadge.className = s.active ? 'badge badge-approved' : 'badge badge-regular';
+          statusBadge.textContent = s.active ? 'Aktif LIVE' : 'Nonaktif';
+          badgesWrap.appendChild(statusBadge);
+          if (hasSafeBotVideo(s)) {
+            const vidBadge = document.createElement('span');
+            vidBadge.className = 'badge badge-verified';
+            vidBadge.textContent = 'Video';
+            badgesWrap.appendChild(vidBadge);
+          }
+
+          const btnToggleEdit = document.createElement('button');
+          btnToggleEdit.type = 'button';
+          btnToggleEdit.className = 'btn btn-ghost btn-sm';
+          btnToggleEdit.textContent = isExpanded ? 'Tutup' : 'Edit';
+
+          rightCol.append(badgesWrap, btnToggleEdit);
+          head.append(userWrap, rightCol);
+          card.appendChild(head);
+
+          // Collapsible Edit Body
+          const bodyWrap = document.createElement('div');
+          bodyWrap.className = 'bot-body' + (isExpanded ? '' : ' hidden');
+
+          btnToggleEdit.addEventListener('click', function () {
+            isExpanded = !isExpanded;
+            if (isExpanded) expandedBotSlots.add(s.slot);
+            else expandedBotSlots.delete(s.slot);
+            bodyWrap.classList.toggle('hidden', !isExpanded);
+            btnToggleEdit.textContent = isExpanded ? 'Tutup' : 'Edit';
+          });
+
+          // Active checkbox
+          const activeLabel = document.createElement('label');
+          activeLabel.className = 'checkbox-row';
+          const activeCheck = document.createElement('input');
+          activeCheck.type = 'checkbox';
+          activeCheck.checked = Boolean(s.active);
+          const activeText = document.createElement('span');
+          activeText.style.fontWeight = '700';
+          activeText.textContent = 'Tampilkan akun ini sedang LIVE di halaman Live Lock';
+          activeLabel.append(activeCheck, activeText);
+          bodyWrap.appendChild(activeLabel);
+
+          // Form fields
+          const grid1 = document.createElement('div');
+          grid1.className = 'form-grid';
+
+          const fDisplay = document.createElement('div');
+          fDisplay.className = 'field';
+          fDisplay.style.marginBottom = '0';
+          const lDisplay = document.createElement('label');
+          lDisplay.textContent = 'Nama Pengguna (Tampilan)';
+          const iDisplay = document.createElement('input');
+          iDisplay.type = 'text';
+          iDisplay.className = 'input';
+          iDisplay.maxLength = 40;
+          iDisplay.value = s.displayName || '';
+          fDisplay.append(lDisplay, iDisplay);
+
+          const fUser = document.createElement('div');
+          fUser.className = 'field';
+          fUser.style.marginBottom = '0';
+          const lUser = document.createElement('label');
+          lUser.textContent = 'Username (tanpa @)';
+          const iUser = document.createElement('input');
+          iUser.type = 'text';
+          iUser.className = 'input';
+          iUser.maxLength = 24;
+          iUser.value = s.username || '';
+          fUser.append(lUser, iUser);
+
+          grid1.append(fDisplay, fUser);
+
+          const fTitle = document.createElement('div');
+          fTitle.className = 'field';
+          fTitle.style.marginBottom = '0';
+          const lTitle = document.createElement('label');
+          lTitle.textContent = 'Judul Siaran LIVE';
+          const iTitle = document.createElement('input');
+          iTitle.type = 'text';
+          iTitle.className = 'input';
+          iTitle.maxLength = 80;
+          iTitle.value = s.title || '';
+          fTitle.append(lTitle, iTitle);
+
+          const grid2 = document.createElement('div');
+          grid2.className = 'form-grid';
+
+          const fCoins = document.createElement('div');
+          fCoins.className = 'field';
+          fCoins.style.marginBottom = '0';
+          const lCoins = document.createElement('label');
+          lCoins.textContent = 'Harga Koin Masuk (Live Lock)';
+          const iCoins = document.createElement('input');
+          iCoins.type = 'number';
+          iCoins.min = '1';
+          iCoins.max = '100000';
+          iCoins.className = 'input';
+          iCoins.value = String(s.lockPriceCoins || 20);
+          fCoins.append(lCoins, iCoins);
+
+          const fViewersMin = document.createElement('div');
+          fViewersMin.className = 'field';
+          fViewersMin.style.marginBottom = '0';
+          const lViewersMin = document.createElement('label');
+          lViewersMin.textContent = 'Penonton Min (Real-Time)';
+          const iViewersMin = document.createElement('input');
+          iViewersMin.type = 'number';
+          iViewersMin.min = '0';
+          iViewersMin.max = '999999';
+          iViewersMin.className = 'input';
+          iViewersMin.value = String(minVal);
+          fViewersMin.append(lViewersMin, iViewersMin);
+
+          const fViewersMax = document.createElement('div');
+          fViewersMax.className = 'field';
+          fViewersMax.style.marginBottom = '0';
+          const lViewersMax = document.createElement('label');
+          lViewersMax.textContent = 'Penonton Maks (Real-Time)';
+          const iViewersMax = document.createElement('input');
+          iViewersMax.type = 'number';
+          iViewersMax.min = '0';
+          iViewersMax.max = '999999';
+          iViewersMax.className = 'input';
+          iViewersMax.value = String(maxVal);
+          fViewersMax.append(lViewersMax, iViewersMax);
+
+          const gridViewers = document.createElement('div');
+          gridViewers.className = 'form-grid';
+          gridViewers.append(fViewersMin, fViewersMax);
+
+          const viewersHint = document.createElement('p');
+          viewersHint.className = 'hint';
+          viewersHint.textContent = 'Jumlah penonton akan naik-turun otomatis secara real-time di antara angka Min dan Maks.';
+
+          grid2.append(fCoins, gridViewers);
+
+          // Avatar & Cover Upload Panel
+          const mediaPanel = document.createElement('div');
+          mediaPanel.className = 'inline-panel';
+
+          const avatarRow = document.createElement('div');
+          avatarRow.className = 'bot-media-row';
+          const avatarInput = document.createElement('input');
+          avatarInput.type = 'file';
+          avatarInput.accept = 'image/png,image/jpeg,image/webp';
+          avatarInput.className = 'hidden';
+          const btnPickAvatar = document.createElement('button');
+          btnPickAvatar.type = 'button';
+          btnPickAvatar.className = 'btn btn-ghost btn-sm';
+          btnPickAvatar.textContent = s.avatarUrl ? 'Ganti Foto Profil' : 'Upload Foto Profil';
+          btnPickAvatar.addEventListener('click', function () { avatarInput.click(); });
+          const btnRemoveAvatar = document.createElement('button');
+          btnRemoveAvatar.type = 'button';
+          btnRemoveAvatar.className = 'btn btn-danger-outline btn-sm' + (s.avatarUrl ? '' : ' hidden');
+          btnRemoveAvatar.textContent = 'Hapus Foto Profil';
+          btnRemoveAvatar.addEventListener('click', function () {
+            pendingAvatarDataUrl = null;
+            removeAvatarFlag = true;
+            avatarInput.value = '';
+            btnRemoveAvatar.classList.add('hidden');
+            drawAvatarPreview();
+          });
+          avatarInput.addEventListener('change', async function () {
+            const file = avatarInput.files && avatarInput.files[0];
+            if (!file) return;
+            clearAlerts();
+            if (!ALLOWED_MIME.has(file.type)) {
+              showBanner(consoleError, 'Foto profil harus PNG, JPG, atau WebP.');
+              return;
+            }
+            if (file.size > MAX_BOT_IMAGE_BYTES) {
+              showBanner(consoleError, 'Ukuran foto profil maksimal 3 MB.');
+              return;
+            }
+            try {
+              pendingAvatarDataUrl = await readFileAsDataUrl(file);
+              removeAvatarFlag = false;
+              btnRemoveAvatar.classList.remove('hidden');
+              drawAvatarPreview();
+            } catch (_err) {
+              showBanner(consoleError, 'Gagal membaca file foto profil.');
+            }
+          });
+          const avatarHint = document.createElement('span');
+          avatarHint.className = 'hint';
+          avatarHint.textContent = 'Foto profil (PNG/JPG/WebP, maks 3 MB)';
+          avatarRow.append(avatarInput, btnPickAvatar, btnRemoveAvatar, avatarHint);
+
+          // Cover upload row
+          const coverRow = document.createElement('div');
+          coverRow.className = 'bot-media-row';
+          const coverPreview = document.createElement('img');
+          coverPreview.className = 'bot-cover-preview';
+          coverPreview.alt = 'Cover ' + (s.displayName || 'Bot');
+          coverPreview.src = safeImageUrl(s.coverImage) || '';
+          const coverInput = document.createElement('input');
+          coverInput.type = 'file';
+          coverInput.accept = 'image/png,image/jpeg,image/webp';
+          coverInput.className = 'hidden';
+          const btnPickCover = document.createElement('button');
+          btnPickCover.type = 'button';
+          btnPickCover.className = 'btn btn-ghost btn-sm';
+          btnPickCover.textContent = 'Upload Cover / Thumbnail';
+          btnPickCover.addEventListener('click', function () { coverInput.click(); });
+          coverInput.addEventListener('change', async function () {
+            const file = coverInput.files && coverInput.files[0];
+            if (!file) return;
+            clearAlerts();
+            if (!ALLOWED_MIME.has(file.type)) {
+              showBanner(consoleError, 'Cover harus PNG, JPG, atau WebP.');
+              return;
+            }
+            if (file.size > MAX_BOT_IMAGE_BYTES) {
+              showBanner(consoleError, 'Ukuran cover maksimal 3 MB.');
+              return;
+            }
+            try {
+              pendingCoverDataUrl = await readFileAsDataUrl(file);
+              const safe = safeImageUrl(pendingCoverDataUrl);
+              if (safe) coverPreview.src = safe;
+            } catch (_err) {
+              showBanner(consoleError, 'Gagal membaca file cover.');
+            }
+          });
+          const coverInfo = document.createElement('div');
+          coverInfo.style.display = 'flex';
+          coverInfo.style.flexDirection = 'column';
+          coverInfo.style.gap = '6px';
+          const coverHint = document.createElement('span');
+          coverHint.className = 'hint';
+          coverHint.textContent = 'Cover tampil di kartu Live Lock & saat terkunci.';
+          coverInfo.append(btnPickCover, coverHint);
+          coverRow.append(coverPreview, coverInput, coverInfo);
+
+          mediaPanel.append(avatarRow, coverRow);
+
+          // Video upload panel (played when user unlocks & watches)
+          const videoPanel = document.createElement('div');
+          videoPanel.className = 'inline-panel';
+          const videoLabel = document.createElement('div');
+          videoLabel.style.fontSize = '12px';
+          videoLabel.style.fontWeight = '700';
+          videoLabel.textContent = 'Video Siaran (Diputar saat pengguna membuka Live Lock)';
+          videoPanel.appendChild(videoLabel);
+
+          const safeVid =
+            typeof s.videoUrl === 'string' &&
+            (s.videoUrl.startsWith('/uploads/') ||
+              s.videoUrl.startsWith('https://') ||
+              s.videoUrl.startsWith('http://'))
+              ? s.videoUrl
+              : null;
+          if (safeVid) {
+            const vid = document.createElement('video');
+            vid.className = 'bot-video-preview';
+            vid.src = safeVid;
+            vid.controls = true;
+            vid.playsInline = true;
+            vid.preload = 'metadata';
+            videoPanel.appendChild(vid);
+          } else {
+            const noVid = document.createElement('p');
+            noVid.className = 'hint';
+            noVid.textContent = 'Belum ada video. Jika kosong, pengguna akan melihat gambar cover setelah membuka Live Lock.';
+            videoPanel.appendChild(noVid);
+          }
+
+          const vidRow = document.createElement('div');
+          vidRow.className = 'row-actions';
+          const vidInput = document.createElement('input');
+          vidInput.type = 'file';
+          vidInput.accept = 'video/mp4,video/webm,video/quicktime';
+          vidInput.className = 'hidden';
+          const btnUploadVid = document.createElement('button');
+          btnUploadVid.type = 'button';
+          btnUploadVid.className = 'btn btn-purple btn-sm';
+          btnUploadVid.textContent = safeVid ? 'Ganti Video Siaran' : 'Upload Video Siaran';
+          btnUploadVid.addEventListener('click', function () { vidInput.click(); });
+          vidInput.addEventListener('change', async function () {
+            const file = vidInput.files && vidInput.files[0];
+            if (!file) return;
+            clearAlerts();
+            const mime = (file.type || '').split(';')[0].trim().toLowerCase();
+            if (!ALLOWED_VIDEO_MIME.has(mime)) {
+              showBanner(consoleError, 'Format video harus MP4, WebM, atau MOV.');
+              return;
+            }
+            if (file.size > MAX_BOT_VIDEO_BYTES) {
+              showBanner(consoleError, 'Ukuran video maksimal 35 MB.');
+              return;
+            }
+            btnUploadVid.disabled = true;
+            btnUploadVid.textContent = 'Mengunggah video...';
+            try {
+              const res = await fetch(
+                API_BASE + '/bot-live/' + encodeURIComponent(String(s.slot)) + '/video',
+                {
+                  method: 'POST',
+                  credentials: 'include',
+                  headers: authHeaders({ 'Content-Type': mime }),
+                  body: file,
+                }
+              );
+              if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+              if (res.status === 413) {
+                showBanner(consoleError, 'Ukuran video terlalu besar. Maksimal 35 MB.');
+                return;
+              }
+              let data = {};
+              try { data = JSON.parse(await res.text()); } catch (_e) { data = {}; }
+              if (!res.ok) {
+                showBanner(consoleError, data.error || 'Gagal mengunggah video (HTTP ' + res.status + ').');
+                return;
+              }
+              showBanner(consoleOk, 'Video siaran untuk Bot #' + s.slot + ' berhasil diunggah.');
+              await loadBotLiveSlots();
+            } catch (_err) {
+              showBanner(consoleError, 'Gagal mengunggah video ke server.');
+            } finally {
+              btnUploadVid.disabled = false;
+              btnUploadVid.textContent = safeVid ? 'Ganti Video Siaran' : 'Upload Video Siaran';
+              vidInput.value = '';
+            }
+          });
+          vidRow.append(vidInput, btnUploadVid);
+
+          if (safeVid) {
+            const btnRemoveVid = document.createElement('button');
+            btnRemoveVid.type = 'button';
+            btnRemoveVid.className = 'btn btn-danger-outline btn-sm';
+            btnRemoveVid.textContent = 'Hapus Video';
+            btnRemoveVid.addEventListener('click', function () {
+              saveBotLiveSlot(s.slot, { removeVideo: true });
+            });
+            vidRow.appendChild(btnRemoveVid);
+          }
+
+          const vidHint = document.createElement('span');
+          vidHint.className = 'hint';
+          vidHint.textContent = 'Format MP4, WebM, atau MOV · Maksimal 35 MB';
+          vidRow.appendChild(vidHint);
+          videoPanel.appendChild(vidRow);
+
+          // Save button
+          const btnSave = document.createElement('button');
+          btnSave.type = 'button';
+          btnSave.className = 'btn btn-emerald btn-block';
+          btnSave.textContent = 'Simpan Perubahan Bot #' + s.slot;
+          btnSave.addEventListener('click', function () {
+            const vMin = Number(iViewersMin.value);
+            const vMax = Number(iViewersMax.value);
+            if (!Number.isFinite(vMin) || !Number.isFinite(vMax) || vMin < 0 || vMax < 0) {
+              showBanner(consoleError, 'Angka penonton minimal/maksimal tidak valid.');
+              return;
+            }
+            if (vMin > vMax) {
+              showBanner(consoleError, 'Penonton Min tidak boleh lebih besar dari Penonton Maks.');
+              return;
+            }
+            const payload = {
+              active: activeCheck.checked,
+              displayName: iDisplay.value.trim(),
+              username: iUser.value.trim(),
+              title: iTitle.value.trim(),
+              lockPriceCoins: Number(iCoins.value),
+              viewersMin: Math.floor(vMin),
+              viewersMax: Math.floor(vMax),
+            };
+            if (removeAvatarFlag && !pendingAvatarDataUrl) {
+              payload.removeAvatar = true;
+            } else if (pendingAvatarDataUrl) {
+              payload.avatarDataUrl = pendingAvatarDataUrl;
+            }
+            if (pendingCoverDataUrl) {
+              payload.coverDataUrl = pendingCoverDataUrl;
+            }
+            saveBotLiveSlot(s.slot, payload);
+          });
+
+          bodyWrap.append(grid1, fTitle, grid2, viewersHint, mediaPanel, videoPanel, btnSave);
+          card.appendChild(bodyWrap);
+          botliveList.appendChild(card);
+        }
+      }
+
+      async function saveBotLiveSlot(slotNum, payload) {
+        if (busyAction) return;
+        busyAction = true;
+        clearAlerts();
+        try {
+          const res = await fetch(
+            API_BASE + '/bot-live/' + encodeURIComponent(String(slotNum)),
+            {
+              method: 'POST',
+              credentials: 'include',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify(payload),
+            }
+          );
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          if (res.status === 413) {
+            showBanner(consoleError, 'Ukuran foto terlalu besar. Gunakan PNG/JPG/WebP maksimal 3 MB.');
+            return;
+          }
+          let data = {};
+          try { data = JSON.parse(await res.text()); } catch (_e) { data = {}; }
+          if (!res.ok) {
+            showBanner(consoleError, data.error || 'Gagal menyimpan pengaturan Bot #' + slotNum + ' (HTTP ' + res.status + ').');
+            return;
+          }
+          showBanner(consoleOk, 'Perubahan Akun Bot #' + slotNum + ' berhasil disimpan.');
+          await loadBotLiveSlots();
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          busyAction = false;
+        }
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-nav');
+          if (key) setSection(key);
+        });
+      });
+
+      subtabTopup.addEventListener('click', function () { setFinanceSub('topup'); });
+      subtabWithdraw.addEventListener('click', function () { setFinanceSub('withdraw'); });
+
+      document.querySelectorAll('[data-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter') || 'pending';
+          document.querySelectorAll('[data-filter]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          loadRequests();
+        });
+      });
+
+      document.querySelectorAll('[data-wd-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeWdFilter = btn.getAttribute('data-wd-filter') || 'pending';
+          document.querySelectorAll('[data-wd-filter]').forEach(function (b) {
+            b.classList.toggle('active-wd', b === btn);
+          });
+          loadWithdrawals();
+        });
+      });
+
+      document.querySelectorAll('[data-usr-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeUsrFilter = btn.getAttribute('data-usr-filter') || 'all';
+          document.querySelectorAll('[data-usr-filter]').forEach(function (b) {
+            b.classList.toggle('active-users', b === btn);
+          });
+          loadVerifiedUsers();
+        });
+      });
+
+      document.querySelectorAll('[data-pay-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activePayFilter = btn.getAttribute('data-pay-filter') || 'all';
+          document.querySelectorAll('[data-pay-filter]').forEach(function (b) {
+            b.classList.toggle('active-payout', b === btn);
+          });
+          loadPayoutUsers();
+        });
+      });
+
+      document.querySelectorAll('[data-bot-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeBotFilter = btn.getAttribute('data-bot-filter') || 'all';
+          document.querySelectorAll('[data-bot-filter]').forEach(function (b) {
+            b.classList.toggle('active-users', b === btn);
+          });
+          renderBotLiveSlots(getFilteredBotSlots());
+        });
+      });
+
+      if (botSearch) {
+        botSearch.addEventListener('input', function () {
+          botSearchQuery = botSearch.value || '';
+          renderBotLiveSlots(getFilteredBotSlots());
+        });
+      }
+
+      if (btnBotExpandAll) {
+        btnBotExpandAll.addEventListener('click', function () {
+          getFilteredBotSlots().forEach(function (s) { expandedBotSlots.add(s.slot); });
+          renderBotLiveSlots(getFilteredBotSlots());
+        });
+      }
+
+      if (btnBotCollapseAll) {
+        btnBotCollapseAll.addEventListener('click', function () {
+          expandedBotSlots.clear();
+          renderBotLiveSlots(getFilteredBotSlots());
+        });
+      }
+
+      document.querySelectorAll('[data-mod-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeModFilter = btn.getAttribute('data-mod-filter') || 'all';
+          document.querySelectorAll('[data-mod-filter]').forEach(function (b) {
+            b.classList.toggle('active-mod', b === btn);
+          });
+          loadModerationUsers();
+        });
+      });
+
+      function bindDebouncedSearch(inputEl, key, fn) {
+        inputEl.addEventListener('input', function () {
+          if (searchTimers[key]) clearTimeout(searchTimers[key]);
+          searchTimers[key] = setTimeout(fn, 220);
+        });
+      }
+
+      bindDebouncedSearch(usrSearch, 'usr', loadVerifiedUsers);
+      bindDebouncedSearch(paySearch, 'pay', loadPayoutUsers);
+      bindDebouncedSearch(modSearch, 'mod', loadModerationUsers);
+
+      btnPickQris.addEventListener('click', function () {
+        qrisFileInput.click();
+      });
+
+      qrisFileInput.addEventListener('change', function () {
+        const file = qrisFileInput.files && qrisFileInput.files[0];
+        if (!file) return;
+        clearAlerts();
+        if (!ALLOWED_MIME.has(file.type)) {
+          showBanner(consoleError, 'Gunakan gambar format PNG, JPG, atau WebP.');
+          return;
+        }
+        if (file.size > MAX_QRIS_BYTES) {
+          showBanner(consoleError, 'Ukuran gambar QRIS maksimal 4 MB.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          if (typeof reader.result === 'string') {
+            pendingImageDataUrl = reader.result;
+            removeImageQueued = false;
+            renderQrisPreview();
+          }
+        };
+        reader.onerror = function () {
+          showBanner(consoleError, 'Gagal membaca file gambar.');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      btnRemoveQris.addEventListener('click', function () {
+        pendingImageDataUrl = null;
+        removeImageQueued = true;
+        qrisFileInput.value = '';
+        renderQrisPreview();
+      });
+
+      btnSaveQris.addEventListener('click', async function () {
+        clearAlerts();
+        btnSaveQris.disabled = true;
+        btnSaveQris.textContent = 'Menyimpan...';
+        try {
+          const payload = {
+            merchantName: qrisMerchant.value.trim(),
+            instructions: qrisInstructions.value.trim(),
+            removeImage: removeImageQueued && !pendingImageDataUrl,
+          };
+          if (pendingImageDataUrl) {
+            payload.imageDataUrl = pendingImageDataUrl;
+          }
+          const res = await fetch(API_BASE + '/qris', {
+            method: 'POST',
+            credentials: 'include',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(payload),
+          });
+          if (res.status === 401 || res.status === 404) { handleUnauthorized(); return; }
+          const data = await res.json();
+          if (!res.ok || !data.qrisSettings) {
+            showBanner(consoleError, data.error || 'Gagal menyimpan pengaturan QRIS.');
+            return;
+          }
+          currentQris = data.qrisSettings;
+          qrisMerchant.value = currentQris.merchantName || '';
+          qrisInstructions.value = currentQris.instructions || '';
+          pendingImageDataUrl = null;
+          removeImageQueued = false;
+          qrisFileInput.value = '';
+          renderQrisPreview();
+          showBanner(consoleOk, 'Gambar dan pengaturan QRIS berhasil diperbarui.');
+        } catch (_err) {
+          showBanner(consoleError, 'Gagal terhubung ke server.');
+        } finally {
+          btnSaveQris.disabled = false;
+          btnSaveQris.textContent = 'Simpan Pengaturan QRIS';
+        }
+      });
+
+      checkSession();
+    })();
+  </script>
+</body>
+</html>

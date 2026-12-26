@@ -1,0 +1,6 @@
+{
+  "name": "KlipLive",
+  "description": "Aplikasi live streaming bergaya TikTok dengan sistem login/daftar akun dan komentar real-time via WebSocket.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
