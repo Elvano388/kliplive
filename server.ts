@@ -2660,8 +2660,22 @@ function getGoogleOAuthConfig(): { clientId: string; clientSecret: string } | nu
 }
 
 function getAppBaseUrl(): string {
-  const raw = (process.env['APP_URL'] || `http://localhost:${PORT}`).trim();
-  return raw.replace(/\/+$/, '');
+  const rawAppUrl = (process.env['APP_URL'] || '').trim().replace(/\/+$/, '');
+  if (rawAppUrl && /^https?:\/\//i.test(rawAppUrl)) {
+    try {
+      return new URL(rawAppUrl).origin;
+    } catch {
+      // Fall through to RAILWAY_PUBLIC_DOMAIN
+    }
+  }
+  const railwayDomain = (process.env['RAILWAY_PUBLIC_DOMAIN'] || '')
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/+$/, '');
+  if (railwayDomain) {
+    return `https://${railwayDomain}`;
+  }
+  return `http://localhost:${PORT}`;
 }
 
 function getGoogleRedirectUri(): string {
