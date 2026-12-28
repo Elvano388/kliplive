@@ -182,6 +182,7 @@ export default function App() {
 
   const [rooms, setRooms] = useState<LiveRoom[]>([]);
   const [fypOrderIds, setFypOrderIds] = useState<string[]>([]);
+  const [isRefreshingForYou, setIsRefreshingForYou] = useState(false);
   const [loadingRooms, setLoadingRooms] = useState(true);
   const [roomsError, setRoomsError] = useState<string | null>(null);
 
@@ -2539,6 +2540,33 @@ export default function App() {
               ? 'following'
               : 'foryou';
 
+  const handleRefreshForYou = useCallback(async () => {
+    if (isRefreshingForYou) return;
+    setIsRefreshingForYou(true);
+    try {
+      const [, fypRes] = await Promise.all([
+        refreshRooms(false),
+        fetch('/api/fyp', { cache: 'no-store' }),
+      ]);
+      if (fypRes.ok) {
+        const data = (await fypRes.json()) as { videos?: LiveRoom[] };
+        const ranked = data.videos ?? [];
+        setFypOrderIds(ranked.map((v) => v.id));
+        const firstMatch =
+          activeCategory === 'Semua'
+            ? ranked[0]
+            : ranked.find((v) => v.category === activeCategory) ?? ranked[0];
+        if (firstMatch) {
+          setActiveRoomId(firstMatch.id);
+        }
+      }
+    } catch {
+      // Keep current feed if refresh fails
+    } finally {
+      setIsRefreshingForYou(false);
+    }
+  }, [activeCategory, isRefreshingForYou, refreshRooms]);
+
   function handleSelectFeedTab(tab: FeedModeTab) {
     if (isBroadcastingLive) return;
     if (tab === 'following' && !currentUser) {
@@ -2559,6 +2587,9 @@ export default function App() {
     setFeedTab(tab);
     setFollowingOnly(tab === 'following');
     setBottomTab('home');
+    if (tab === 'foryou') {
+      void handleRefreshForYou();
+    }
   }
 
   function handleSelectSidebarNav(nav: SidebarNavKey) {
@@ -3163,6 +3194,7 @@ export default function App() {
             room={activeRoom}
             feedTab={feedTab}
             onSelectFeedTab={handleSelectFeedTab}
+            isRefreshingForYou={isRefreshingForYou}
             onOpenProfile={handleOpenProfile}
             hostLiveRoomId={
               activeRoom && isStaticPostRoom(activeRoom)

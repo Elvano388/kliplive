@@ -103,6 +103,7 @@ interface LiveStageProps {
   lockError?: string | null;
   onUnlockLive?: () => void;
   onOpenTopUp?: () => void;
+  isRefreshingForYou?: boolean;
 }
 
 function formatCompactCount(n: number): string {
@@ -178,6 +179,7 @@ export function LiveStage({
   lockError = null,
   onUnlockLive,
   onOpenTopUp,
+  isRefreshingForYou = false,
 }: LiveStageProps) {
   const [now, setNow] = useState(() => Date.now());
   const [imageError, setImageError] = useState(false);
@@ -603,7 +605,12 @@ export function LiveStage({
                   : 'text-slate-500 hover:text-slate-900'
             }`}
           >
-            {t.label}
+            <span className="inline-flex items-center gap-1.5">
+              <span>{t.label}</span>
+              {t.key === 'foryou' && isRefreshingForYou && (
+                <Loader2 className="w-3 h-3 animate-spin" aria-label="Memuat ulang" />
+              )}
+            </span>
             {active && (
               <span
                 className={`absolute left-1/4 right-1/4 bottom-0 h-[2.5px] rounded-full ${
