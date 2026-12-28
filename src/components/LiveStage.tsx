@@ -1012,11 +1012,48 @@ export function LiveStage({
 
           {/* TikTok Top Center Tabs: LIVE · Mengikuti · Untuk Anda */}
           <div className="absolute top-3 inset-x-3 z-20 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 min-w-0">
               {!isUploadedVideo && (
-                <span className="px-2 py-0.5 rounded bg-[#FF3358] text-[10px] font-extrabold tracking-wider text-white uppercase">
-                  LIVE
-                </span>
+                <div className="flex items-center gap-1.5 p-1 pr-2 rounded-full bg-black/45 backdrop-blur-md text-white min-w-0 max-w-[230px] sm:max-w-[280px]">
+                  <button
+                    type="button"
+                    onClick={() => onOpenProfile?.(room.hostId)}
+                    aria-label={`Lihat profil ${room.hostDisplayName}`}
+                    className={`flex items-center gap-1.5 min-w-0 text-left ${
+                      onOpenProfile ? 'cursor-pointer hover:opacity-90 transition-opacity' : ''
+                    }`}
+                  >
+                    <Avatar
+                      name={room.hostDisplayName}
+                      color={room.hostAvatarColor}
+                      src={room.hostAvatarUrl}
+                      size="sm"
+                    />
+                    <div className="min-w-0 leading-tight">
+                      <div className="flex items-center gap-1 min-w-0">
+                        <span className="text-[11px] font-bold text-white truncate max-w-[96px] sm:max-w-[130px]">
+                          {room.hostDisplayName}
+                        </span>
+                        {room.hostVerified && (
+                          <BadgeCheck className="w-3 h-3 text-[#20D5EC] shrink-0" />
+                        )}
+                      </div>
+                      <div className="flex items-center gap-0.5 text-[10px] text-white/80 font-mono tabular-nums">
+                        <Heart className="w-2.5 h-2.5 text-[#FF3358] fill-[#FF3358] shrink-0" />
+                        <span>{formatCompactCount(room.likesCount)}</span>
+                      </div>
+                    </div>
+                  </button>
+                  {!isHost && !isFollowing && (
+                    <button
+                      type="button"
+                      onClick={() => onToggleFollow(room.hostId)}
+                      className="ml-0.5 px-2.5 py-1 rounded-full bg-[#FF3358] hover:bg-[#E6274A] active:scale-95 text-[11px] font-bold text-white shrink-0 transition-all cursor-pointer"
+                    >
+                      Ikuti
+                    </button>
+                  )}
+                </div>
               )}
             </div>
 
