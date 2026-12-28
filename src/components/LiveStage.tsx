@@ -1021,7 +1021,7 @@ export function LiveStage({
             </div>
 
             <div className="flex-1 flex justify-center">
-              {!isBroadcastingLocked && renderTopTabs(true)}
+              {!isBroadcastingLocked && isUploadedVideo && renderTopTabs(true)}
             </div>
 
             {!isUploadedVideo ? (
